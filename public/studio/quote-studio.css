@@ -1,0 +1,80 @@
+@font-face {
+  font-family: Roboto;
+  src: url('/photo-booth-quote/assets/Roboto-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Roboto;
+  src: url('/photo-booth-quote/assets/Roboto-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --paper: #f7f8f5;
+  --ink: #101c1e;
+  --teal: #098392;
+  --line: #c7d2cf;
+  --secondary: #3d5052;
+  --gutter: clamp(1.25rem, 5.5vw, 6rem);
+  color: var(--ink);
+  background: var(--paper);
+  font: 400 100%/1.5 Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; display: flex; flex-direction: column; min-height: 100vh; }
+main { flex: 1 0 auto; }
+a { color: inherit; text-underline-offset: .23em; }
+a:focus-visible { outline: 3px solid #087988; outline-offset: 4px; }
+::selection { background: #ade0e0; color: #072c30; }
+h1, h2, p { margin: 0; }
+.wrap { width: min(calc(100% - var(--gutter) * 2), 87.5rem); margin-inline: auto; }
+.skip { position: absolute; top: 0; left: 1rem; transform: translateY(-120%); padding: .55rem 1rem; background: var(--ink); color: white; z-index: 1; }
+.skip:focus { transform: translateY(.5rem); }
+.masthead { min-height: 5.6rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-bottom: 1px solid var(--line); }
+.brand { display: block; width: 8.5rem; flex-shrink: 0; }
+.brand img { display: block; width: 100%; height: auto; }
+nav { display: flex; gap: clamp(.85rem, 2.8vw, 2.8rem); align-items: center; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: .95rem; text-decoration: none; white-space: nowrap; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; }
+nav a[aria-current] { text-decoration-color: var(--teal); text-decoration-thickness: 2px; text-underline-offset: .42em; }
+.contact { padding-inline: 1.25rem; border: 1px solid var(--line); border-radius: 3rem; }
+.contact:hover { background: var(--ink); color: white; text-decoration: none; }
+.intro { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 2.5rem; padding: clamp(3.1rem, 6vw, 6rem) 0 clamp(2.65rem, 5vw, 5rem); }
+h1, h2 { font-weight: 500; }
+h1 { font-size: clamp(4rem, 8.8vw, 9.1rem); line-height: .95; letter-spacing: -.074em; }
+h1 em { font-style: normal; color: var(--teal); }
+.intro p { max-width: 24rem; padding-bottom: .28rem; font-size: clamp(1.13rem, 1.8vw, 1.55rem); line-height: 1.4; letter-spacing: -.018em; color: var(--secondary); }
+.tool { display: grid; grid-template-columns: .84fr 1.16fr; align-items: center; gap: clamp(1.5rem, 7vw, 7rem); border-top: 1px solid var(--line); padding-block: clamp(2.3rem, 4.9vw, 5rem); }
+.tool-copy { max-width: 32rem; }
+h2 { max-width: 12ch; font-size: clamp(2.5rem, 4.75vw, 5rem); line-height: 1.02; letter-spacing: -.06em; }
+.tool-copy p { margin-block: 1.15rem 1.55rem; max-width: 29rem; color: var(--secondary); font-size: clamp(1rem, 1.3vw, 1.15rem); }
+.launch { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .7rem 1.4rem; border-radius: 3rem; color: white; background: var(--ink); font-weight: 500; text-decoration: none; }
+.launch:hover { background: #066674; }
+.booth { width: 100%; height: auto; aspect-ratio: 1.7; object-fit: cover; }
+footer { margin-top: 1rem; background: #083f46; color: #f7faf9; }
+.footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 5.4rem; padding-block: .85rem; font-size: .92rem; }
+footer a { min-height: 44px; display: inline-flex; align-items: center; }
+footer a:focus-visible { outline-color: white; }
+@media (max-width: 44rem) {
+  .masthead { min-height: 4.65rem; gap: .75rem; }
+  .brand { width: clamp(4.6rem, 19vw, 6.3rem); }
+  nav { gap: clamp(.6rem, 2.3vw, 1rem); }
+  nav a { font-size: .875rem; }
+  .contact { padding-inline: .7rem; }
+  .intro, .tool { grid-template-columns: 1fr; }
+  .intro { gap: 1.15rem; padding: 3rem 0 2.25rem; }
+  h1 { font-size: clamp(3.4rem, 11.8vw, 5.6rem); }
+  .tool { gap: 1.5rem; }
+  h2 { max-width: none; font-size: clamp(2.15rem, 7.8vw, 3.25rem); }
+  .tool-copy p { margin-block: .85rem 1.15rem; }
+  footer { margin-top: 0; }
+  .footer-inner { font-size: .85rem; }
+}
+@media (max-width: 23rem) {
+  :root { --gutter: 1rem; }
+  .masthead { gap: .5rem; }
+  nav { gap: .6rem; }
+  .contact { padding-inline: 0; border: 0; }
+}
