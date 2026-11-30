@@ -1,3 +1,3 @@
 https://www.b3yond.ae/* https://b3yond.ae/:splat 301
-/photo-booth-quote https://b3yond-quote-studio.up.railway.app/ 302
-/photo-booth-quote/ https://b3yond-quote-studio.up.railway.app/ 302
+/photo-booth-quote /quote-studio/photo-booth/ 302
+/photo-booth-quote/ /quote-studio/photo-booth/ 302
