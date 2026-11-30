@@ -51,11 +51,14 @@ const services = [
   {
     id: 'web',
     title: 'Website design & development',
-    description: 'Brand sites, campaign pages and digital tools, designed for the people who will use them.',
-    project: 'SMOOOOOTH',
-    work: 'A responsive pre-launch website introduced the brand and gave visitors a way to sign up for early access.',
-    images: [{ file: 'smoooooth.webp', alt: 'The public SMOOOOOTH pre-launch website.' }],
-    link: 'https://smoooooth.ae/',
+    description: 'Our web work includes e-commerce storefronts, brand websites and campaign landing pages.',
+    project: 'Lala Noir',
+    work: 'We designed and built the storefront for the Rasasi × Lala Noir launch. Shoppers can compare the three fragrances at a glance, then explore the photography, scent notes and story behind each one.',
+    images: [
+      { file: 'lala-noir-desktop.webp', alt: 'The Lala Noir desktop collection displays Balqees, Tigris and Babylon against gold, teal and green silk.', viewport: 'Desktop', width: 1440, height: 668 },
+      { file: 'lala-noir-mobile.webp', alt: 'The Balqees section on mobile pairs a gold perfume bottle and its packaging with fragrance notes and a shop link.', viewport: 'Mobile', width: 480, height: 665 },
+    ],
+    link: 'https://www.lalanoir.com/',
   },
   {
     id: 'events',
@@ -88,7 +91,7 @@ const services = [
     <meta property="og:image" content="https://b3yond.ae/studio/work/lads-burger.webp" />
     <meta property="og:image:alt" content="Lads Burger mobile and social campaign artwork from the B3YOND portfolio." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="/studio/site.css?v=studio-work-2" />
+    <link rel="stylesheet" href="/studio/site.css?v=fragrance-portfolio-3" />
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -158,10 +161,15 @@ const services = [
                   <h3 id={'work-title-' + service.id}>{service.project}</h3>
                   <p>{service.work}</p>
                   <p class="service-scope">{service.description}</p>
-                  {service.link && <a class="plain-link" href={service.link}>Visit the website</a>}
+                  {service.link && <a class="plain-link" href={service.link}>Visit {service.project}</a>}
                 </div>
                 <div class="example-media">
-                  {service.images.map((item) => <img src={'/studio/work/' + item.file} alt={item.alt} loading="lazy" />)}
+                  {service.images.map((item) => 'viewport' in item ? (
+                    <a class={'site-capture capture-' + item.viewport.toLowerCase()} href={'/studio/work/' + item.file} target="_blank" rel="noopener" aria-label={'Open the full-size ' + item.viewport.toLowerCase() + ' screenshot of Lala Noir in a new tab'}>
+                      <img src={'/studio/work/' + item.file} alt={item.alt} width={item.width} height={item.height} loading="lazy" />
+                      <span aria-hidden="true">{item.viewport}</span>
+                    </a>
+                  ) : <img src={'/studio/work/' + item.file} alt={item.alt} loading="lazy" />)}
                 </div>
               </article>
             </>
@@ -181,5 +189,25 @@ const services = [
         </div>
       </div>
     </footer>
+    <script>
+      const choices = document.querySelectorAll<HTMLInputElement>('.service-choice');
+      function selectLinkedWork() {
+        const panelId = window.location.hash.slice(1);
+        for (const choice of choices) {
+          if (choice.getAttribute('aria-controls') === panelId) {
+            choice.checked = true;
+            document.getElementById('services')?.scrollIntoView();
+            break;
+          }
+        }
+      }
+      for (const choice of choices) {
+        choice.addEventListener('change', () => {
+          history.replaceState(history.state, '', '#' + choice.getAttribute('aria-controls'));
+        });
+      }
+      selectLinkedWork();
+      window.addEventListener('hashchange', selectLinkedWork);
+    </script>
   </body>
 </html>
