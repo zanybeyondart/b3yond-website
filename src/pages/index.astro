@@ -12,24 +12,62 @@ const projects = [
     id: 'miniml',
     name: 'Miniml',
     field: 'Product imagery',
-    description: 'A series of product portraits built around the colour, shape and label of each bottle.',
+    description: 'A series of AI product portraits built around the colour, shape and label of each bottle.',
     image: 'miniml.webp',
     alt: 'A series of Miniml product photographs arranged by colour, from amber and red to yellow and pink.',
   },
   {
-    id: 'piscina',
-    name: 'La Piscina',
-    field: 'Hospitality campaign',
-    description: 'A summer campaign for La Piscina, bringing poolside photography, fashion and typography into one visual direction.',
-    image: 'la-piscina.webp',
-    alt: 'La Piscina summer campaign artwork combining poolside scenes, editorial portraits and pastel typography.',
+    id: 'mocha',
+    name: 'Mocha Me Crazy',
+    field: 'Brand identity & packaging',
+    description: 'A café identity carried through coffee packaging, bottle labels, menus and delivery listings.',
+    image: 'mocha-me-crazy.webp',
+    alt: 'Mocha Me Crazy’s yellow and orange identity alongside its packaging and online listings.',
   },
 ];
 const services = [
-  ['Social media management', 'We plan the content calendar, design posts, edit reels and manage publishing across your brand’s social channels.'],
-  ['AI & creative production', 'We combine art direction, AI imagery, photography and motion to produce campaign visuals, product stories and brand films.'],
-  ['Website design & development', 'We design and build brand websites, campaign landing pages and custom tools that help teams run their work.'],
-  ['Events & activations', 'We build and operate interactive kiosks, AI photo booths and live displays, from the guest’s first tap to the final print.'],
+  {
+    id: 'social',
+    title: 'Social media management',
+    description: 'Content calendars, art direction, reels and publishing for the channels your customers use.',
+    project: 'Lads Burger',
+    work: 'We brought menu items and delivery offers into the feed with food-led visuals and a graphic style that carried over to the restaurant’s digital menu.',
+    images: [
+      { file: 'lads-social.webp', alt: 'A close-up food shot from the Lads Burger social campaign.' },
+      { file: 'lads-menu.webp', alt: 'Lads Burger’s mobile menu with illustrated category buttons and food photography.' },
+    ],
+  },
+  {
+    id: 'creative',
+    title: 'AI & creative production',
+    description: 'Brand identity, photography, AI imagery and motion, from concept to finished campaign assets.',
+    project: 'Miniml',
+    work: 'We created a series of AI product portraits for Miniml, setting each bottle against materials and colours drawn from its packaging.',
+    images: [
+      { file: 'miniml-product2.webp', alt: 'White Miniml products arranged against yellow with vanilla flowers.' },
+      { file: 'miniml-product.webp', alt: 'An amber Miniml pump bottle staged on textured stone.' },
+    ],
+  },
+  {
+    id: 'web',
+    title: 'Website design & development',
+    description: 'Brand sites, campaign pages and digital tools, designed for the people who will use them.',
+    project: 'SMOOOOOTH',
+    work: 'A responsive pre-launch website introduced the brand and gave visitors a way to sign up for early access.',
+    images: [{ file: 'smoooooth.webp', alt: 'The public SMOOOOOTH pre-launch website.' }],
+    link: 'https://smoooooth.ae/',
+  },
+  {
+    id: 'events',
+    title: 'Events & activations',
+    description: 'Interactive kiosks, AI photo booths and live displays, with on-site technical support.',
+    project: 'Ajman Civil Defence',
+    work: 'For Eid Al Etihad, we built a bilingual portrait booth where guests choose an illustrated look, take a photo, then collect a branded print or scan a QR code.',
+    images: [
+      { file: 'female-display-800.webp', alt: 'One of the illustrated portrait choices for the Ajman Civil Defence booth.' },
+      { file: 'male-display-800.webp', alt: 'A second Eid Al Etihad portrait style from the booth.' },
+    ],
+  },
 ];
 ---
 <!doctype html>
@@ -50,7 +88,7 @@ const services = [
     <meta property="og:image" content="https://b3yond.ae/studio/work/lads-burger.webp" />
     <meta property="og:image:alt" content="Lads Burger mobile and social campaign artwork from the B3YOND portfolio." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="/studio/site.css?v=portfolio-1" />
+    <link rel="stylesheet" href="/studio/site.css?v=studio-work-2" />
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
@@ -97,22 +135,38 @@ const services = [
           </div>
         </fieldset>
       </section>
+      <section class="wrap about" id="studio" aria-labelledby="about-heading">
+        <img src="/studio/studio-table.webp" width="1250" height="833" loading="lazy" alt="Folded teal paper, translucent acrylic and print swatches on a sunlit worktable." />
+        <div class="about-copy">
+          <p class="eyebrow">About B3YOND</p>
+          <h2 id="about-heading">A creative studio<br />in <em>Ajman.</em></h2>
+          <p>Our designers, producers and developers work together in Al Jurf, Ajman. We help UAE brands introduce a product, tell their story online and meet their customers in person.</p>
+          <p>For a launch, that can mean art-directing the product portraits, building the campaign website and designing the experience guests use at the event.</p>
+        </div>
+      </section>
       <section class="wrap services" id="services" aria-labelledby="services-heading">
         <h2 id="services-heading">What we do<span>.</span></h2>
-        <dl class="service-grid">
-          {services.map(([title, copy]) => <div><dt>{title}</dt><dd>{copy}</dd></div>)}
-        </dl>
-      </section>
-      <section class="studio-feature" id="studio" aria-labelledby="studio-heading">
-        <div class="wrap feature-grid">
-          <div class="feature-copy">
-            <p class="eyebrow">Client tools</p>
-            <h2 id="studio-heading"><a href="/quote-studio/">Quote Studio.</a></h2>
-            <p>Planning an activation? Choose a photo booth, set your event dates and guest count, and build your quotation in AED.</p>
-            <a class="button" href="/quote-studio/">Explore Quote Studio</a>
-          </div>
-          <img class="feature-image" src="/photo-booth-quote/assets/mirror-wide.webp" width="1072" height="714" loading="lazy" alt="Illuminated mirror photo booth ready for guests at a live event." />
-        </div>
+        <fieldset class="service-browser">
+          <legend class="sr-only">Choose a service to view its selected work</legend>
+          {services.map((service, i) => (
+            <>
+              <input class="sr-only service-choice" type="radio" name="service" id={'select-' + service.id} checked={i === 0} aria-controls={'work-' + service.id} />
+              <label class="service-option" for={'select-' + service.id}>{service.title}</label>
+              <article id={'work-' + service.id} class={'service-example service-' + service.id} aria-labelledby={'work-title-' + service.id}>
+                <div class="example-copy">
+                  <p class="eyebrow">Selected work</p>
+                  <h3 id={'work-title-' + service.id}>{service.project}</h3>
+                  <p>{service.work}</p>
+                  <p class="service-scope">{service.description}</p>
+                  {service.link && <a class="plain-link" href={service.link}>Visit the website</a>}
+                </div>
+                <div class="example-media">
+                  {service.images.map((item) => <img src={'/studio/work/' + item.file} alt={item.alt} loading="lazy" />)}
+                </div>
+              </article>
+            </>
+          ))}
+        </fieldset>
       </section>
     </main>
     <footer id="contact">
