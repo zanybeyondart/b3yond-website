@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://b3yond.pages.dev',
+  site: 'https://b3yond.ae',
   output: 'static',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
