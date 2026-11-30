@@ -1,4 +1,10 @@
 ---
+const navigation = [
+  { label: 'Work', href: '#work' },
+  { label: 'Services', href: '#services' },
+  { label: 'Studio', href: '#studio' },
+  { label: 'Quote Studio', href: '/quote-studio/' },
+];
 const projects = [
   {
     id: 'lads',
@@ -91,38 +97,60 @@ const services = [
     <meta property="og:image" content="https://b3yond.ae/studio/work/lads-burger.webp" />
     <meta property="og:image:alt" content="Lads Burger mobile and social campaign artwork from the B3YOND portfolio." />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="/studio/site.css?v=fragrance-portfolio-3" />
+    <link rel="stylesheet" href="/studio/site.css?v=studio-hero-4" />
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <header class="wrap mast">
+    <header class="wrap mast studio-header">
       <a href="/" class="brand" aria-label="B3YOND home"><img src="/studio/b3yond.png" width="500" height="174" alt="B3YOND" /></a>
-      <nav aria-label="Primary"><a href="#services">Services</a><a href="/quote-studio/">Quote Studio</a><a class="contact-nav" href="#contact">Contact</a></nav>
+      <nav class="desktop-nav" aria-label="Primary">
+        {navigation.map((entry) => <a href={entry.href}>{entry.label}</a>)}
+      </nav>
+      <a class="header-contact" href="#contact">Start a project</a>
+      <details class="mobile-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile navigation">
+          {navigation.map((entry) => <a href={entry.href}>{entry.label}</a>)}
+        </nav>
+      </details>
     </header>
     <main id="main">
-      <section class="wrap hero" aria-labelledby="hero-heading">
-        <div>
-          <p class="eyebrow">Independent creative studio <span aria-hidden="true">/</span> Ajman, UAE</p>
-          <h1 id="hero-heading">Campaigns, websites<br /><em>&amp; live experiences.</em></h1>
-        </div>
-        <div class="hero-copy">
-          <p>We manage social channels, produce AI-led visuals and build websites and live activations for brands across the UAE.</p>
-          <a class="plain-link" href="#contact">Start a project</a>
+      <section class="hero-band" aria-labelledby="hero-heading">
+        <div class="wrap hero">
+          <div class="hero-copy">
+            <p class="hero-location">Independent creative studio <span aria-hidden="true">/</span> Ajman, UAE</p>
+            <h1 id="hero-heading">Your brand,<br />on screen<br /><em>and in person.</em></h1>
+            <p class="hero-description">B3YOND creates social campaigns, AI visuals, websites and live experiences for brands across the UAE.</p>
+            <div class="hero-actions">
+              <a class="hero-primary" href="#work">Explore our work</a>
+              <a class="hero-secondary" href="#services">Our services</a>
+            </div>
+          </div>
+          <figure class="hero-feature">
+            <div class="hero-stage">
+              <div class="campaign-print"><img src="/studio/work/miniml-product2.webp" width="834" height="1117" alt="Miniml bottles suspended in a yellow splash with vanilla flowers." fetchpriority="high" /></div>
+              <div class="storefront-frame"><img src="/studio/work/lala-noir-collection.webp" width="480" height="800" alt="The mobile Rasasi × Lala Noir storefront, showing the three perfumes in a gold-lit scene." /></div>
+            </div>
+            <figcaption>
+              <a href="/studio/work/miniml-product2.webp" data-service="creative"><strong>Miniml</strong><span>AI production</span></a>
+              <a href="/studio/work/lala-noir-collection.webp" data-service="web"><strong>Lala Noir</strong><span>Web design</span></a>
+            </figcaption>
+          </figure>
         </div>
       </section>
-      <section class="wrap work" aria-label="Selected work">
+      <section class="wrap work" id="work" aria-labelledby="work-heading">
+        <h2 class="work-heading" id="work-heading">Selected work<span>.</span></h2>
         <fieldset class="gallery">
           <legend class="sr-only">Choose a project to view</legend>
           {projects.map((project, i) => (
             <input type="radio" class="gallery-choice sr-only" id={'choose-' + project.id} name="project" checked={i === 0} aria-controls={'case-' + project.id} />
           ))}
           <div class="project-art">
-            {projects.map((project, i) => (
-              <img class={'art art-' + project.id} src={'/studio/work/' + project.image} width="1920" height="1080" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} alt={project.alt} />
+            {projects.map((project) => (
+              <img class={'art art-' + project.id} src={'/studio/work/' + project.image} width="1920" height="1080" loading="lazy" alt={project.alt} />
             ))}
           </div>
           <div class="project-info">
-            <h2 class="overline">Selected work</h2>
             <div class="case-list">
               {projects.map((project) => (
                 <article id={'case-' + project.id} class={'case case-' + project.id}>
@@ -190,7 +218,22 @@ const services = [
       </div>
     </footer>
     <script>
+      const menu = document.querySelector<HTMLDetailsElement>('.mobile-menu');
+      if (menu) {
+        document.addEventListener('click', (event) => {
+          if (event.target instanceof Element && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
+        });
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && menu.open) {
+            menu.open = false;
+            menu.querySelector('summary')?.focus();
+          }
+        });
+      }
       const choices = document.querySelectorAll<HTMLInputElement>('.service-choice');
+      for (const credit of document.querySelectorAll<HTMLAnchorElement>('.hero-feature [data-service]')) {
+        credit.href = '#work-' + credit.dataset.service;
+      }
       function selectLinkedWork() {
         const panelId = window.location.hash.slice(1);
         for (const choice of choices) {
