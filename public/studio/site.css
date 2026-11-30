@@ -110,8 +110,21 @@ h1 em { font-family: 'Instrument Serif', Georgia, serif; font-size: 1.12em; font
 .service-social .example-media { background: #15545b; }
 .service-creative .example-media { background: #e5d6bb; }
 .service-events .example-media { background: #dce6dd; }
-.service-web .example-media { background: #dfdddf; }
-.service-web .example-media img { width: 100%; max-width: 100%; max-height: none; }
+.service-web .example-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .29fr);
+  gap: clamp(.6rem, 1.25vw, 1.2rem);
+  align-content: center;
+  align-items: end;
+  padding: clamp(1.15rem, 2.3vw, 2.6rem);
+  background: linear-gradient(125deg, #f2e9db, #dbcbb9);
+}
+.site-capture { display: grid; justify-items: start; gap: .6rem; min-width: 0; text-decoration: none; color: #493d33; cursor: zoom-in; }
+.site-capture img { width: 100%; height: auto; max-height: none; max-width: 100%; border: 1px solid #958574; border-radius: .28rem; box-shadow: 0 .5rem 1.2rem #48321c22; }
+.capture-mobile img { border: 2px solid #443d35; border-radius: .7rem; }
+.site-capture span { font-size: .875rem; font-weight: 500; }
+.site-capture:hover span { text-decoration: underline; }
+.site-capture:focus-visible { outline-color: #624a33; }
 .button { display: inline-flex; align-items: center; min-height: 3rem; border-radius: 4rem; padding: .6rem 1.35rem; text-decoration: none; background: var(--ink); color: white; font-weight: 500; }
 .button:hover { background: #075963; }
 footer { background: #073e46; color: #f6fbfa; padding-block: clamp(3.5rem, 6vw, 6.3rem) 1.25rem; }
@@ -159,7 +172,7 @@ address strong { display: inline-block; margin-bottom: .35rem; font-weight: 500;
   .service-choice:checked + .service-option + .service-example { grid-template-columns: 1fr; }
   .example-copy { padding: 1.5rem; }
   .example-media { padding: 1.3rem; }
-  .example-media img { max-height: min(63vw, 20rem); }
+  .example-media > img { max-height: min(63vw, 20rem); }
   .contact-grid { grid-template-columns: 1fr; gap: 1.75rem; }
   .foot-brand { width: 4.5rem; }
   .footline { gap: .6rem 1rem; }
