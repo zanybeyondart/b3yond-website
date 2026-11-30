@@ -1,7 +1,16 @@
----
-import MainLayout from '~/layouts/MainLayout.astro';
----
-
-<MainLayout title="Not found — B3YOND" description="This page does not exist.">
-  <section class="not-found"><p>404</p><h1>B3YOND this page.</h1><a href="/">Return home ↗</a></section>
-</MainLayout>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f8f5" />
+    <title>Page not found — B3YOND</title>
+    <link rel="icon" type="image/png" href="/studio/gate.png" />
+    <link rel="stylesheet" href="/studio/site.css" />
+  </head>
+  <body>
+    <header class="mast"><div class="wrap mast-inner"><a class="brand" href="/" aria-label="B3YOND home"><img src="/studio/b3yond.png" width="500" height="174" alt="B3YOND" /></a></div></header>
+    <main class="wrap error-page"><p class="eyebrow">Error 404</p><h1>Page not found.</h1><a href="/" class="button dark">Back to the studio</a></main>
+  </body>
+</html>
