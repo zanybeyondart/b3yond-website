@@ -24,7 +24,7 @@ h3{font-size:clamp(1.5rem,3vw,2.4rem);letter-spacing:-.04em;font-weight:520;line
 .gold .signature{background:#242126;border:1px solid #55493e}
 .prints,.films{display:grid;gap:clamp(12px,1.7vw,25px);grid-template-columns:repeat(4,1fr)}
 .sports .prints{grid-template-columns:repeat(3,1fr)}
-.marina,.films{grid-template-columns:repeat(2,1fr);max-width:800px;margin:auto}
+.clinic .prints,.marina,.films{grid-template-columns:repeat(2,1fr);max-width:800px;margin:auto}
 .print{display:block;cursor:zoom-in}
 .print img,video{width:100%;display:block;border-radius:9px;object-fit:contain;background:#1c1e22}
 .print img{aspect-ratio:2/3}
@@ -36,7 +36,10 @@ figcaption{margin-top:10px;font-size:1rem;color:#dedee4}
 .films{margin-top:24px}
 video{aspect-ratio:9/16}
 strong,.films span{display:block}
-.films span{font-size:.9rem;color:#c0c1cd}
+.caption{max-width:800px;margin:16px auto 0;color:#c5bbff;font-size:.94rem}
+#video .client{border-bottom:1px solid var(--line);padding-bottom:14px}
+#video h2{border:0;padding:0}
+.films figure{min-width:0}
 footer{border-top:1px solid var(--line);padding:25px 0}
 dialog{background:#17181c;color:white;border:0;border-radius:14px;padding:12px;width:min(95vw,850px);max-height:97dvh}
 dialog::backdrop{background:#030408ea}
@@ -59,7 +62,8 @@ body:has(dialog[open]){overflow:hidden}
   .sports figure{flex:0 0 68%;scroll-snap-align:start}
   .ajman figure:last-child img{aspect-ratio:1.6}
   figcaption{font-size:14px;margin-top:7px}
-  .films{grid-template-columns:1fr;gap:30px;max-width:360px}
+  .films{gap:12px}
+  .films figcaption{font-size:clamp(12px,3.55vw,16px)}
   h2{font-size:14px}
 }
 @media(max-width:365px){nav a{padding:0 8px;font-size:13px}.brand img{width:76px}}
