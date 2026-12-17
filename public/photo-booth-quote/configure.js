@@ -1,6 +1,6 @@
 import {
   ADDONS, DELIVERY_OPTIONS, EXPERIENCES, RATE_CARD, SCREEN_SIZES, VIDEO_RESOLUTIONS, VIDEO_SECONDS, addonIncluded, addonPrice, artworkPricing, boothHireRate, generationInfo, getBooth,
-  hirePricing, scheduleInfo, staffingInfo, transportAtVenue, validateUnit,
+  hirePricing, usesAndroidHire, scheduleInfo, staffingInfo, transportAtVenue, validateUnit,
 } from './model.js';
 import { renderVenue, installVenue } from './venue.js';
 
@@ -80,7 +80,10 @@ function dailyText(unit) {
   if (hoursPerDay) labels.push(hourLabel(hoursPerDay) + ' per day');
   if (hoursPerDay && unit.endTime < unit.startTime) labels.push('ends the following day');
   if (hoursPerDay) {
-    labels.push(money(hirePricing(unit).daily) + ' daily hire before multi-day saving');
+    const hire = hirePricing(unit);
+    if (hire.lines) {
+      if (days) labels.push(money(hire.total) + ' stand hire for the booking');
+    } else labels.push(money(hire.daily) + ' daily hire before multi-day saving');
   }
   return labels.length ? labels.join(' · ') : '';
 }
@@ -188,9 +191,10 @@ function standSizeSection(unit) {
   if (unit.type !== 'classic') return '';
   const choices = SCREEN_SIZES.map(size => '<label class="cfg-size"><input type="radio" name="cfg-stand-size" data-cfg-field="screenSize" value="' +
     size + '" aria-describedby="cfg-error-screenSize"' + ((unit.screenSize ?? 24) === size ? ' checked' : '') + '><span><strong>' + size +
-    '″</strong><span class="cfg-rate">' + money(boothHireRate({...unit, screenSize: size})) + ' / day</span></span></label>').join('');
-  return '<section class="cfg-panel" aria-labelledby="cfg-size-title"><div class="cfg-section-head"><h2 id="cfg-size-title">Display size</h2><span class="cfg-optional">First ' + RATE_CARD.includedHours + ' hours included each day</span></div>' +
-    '<fieldset class="cfg-sizes"><legend class="cfg-sr">Choose a display size in inches</legend>' + choices + '</fieldset>' + errorSlot('screenSize') + '</section>';
+    '″</strong><span class="cfg-rate">' + money(boothHireRate({...unit, screenSize: size})) + (usesAndroidHire({...unit, screenSize: size}) ? ' / first day' : ' / first 3 h') + '</span></span></label>').join('');
+  return '<section class="cfg-panel" aria-labelledby="cfg-size-title"><div class="cfg-section-head"><h2 id="cfg-size-title">Display size</h2><span class="cfg-optional">Starting rates</span></div>' +
+    '<fieldset class="cfg-sizes"><legend class="cfg-sr">Choose a display size in inches</legend>' + choices + '</fieldset>' + errorSlot('screenSize') +
+    '<p class="cfg-hint">The 24″ Android day rate covers digital photos. Printing and AI video use booked-hour rates.</p></section>';
 }
 
 function reportSection(unit) {
@@ -212,7 +216,12 @@ function transportLabel(unit, units) {
   return title + ' · ' + (amount === null ? 'From ' + money(rate) : money(amount) + ' for this venue');
 }
 
-function packageOffer() {
+function packageOffer(unit) {
+  if (usesAndroidHire(unit)) {
+    const rates = RATE_CARD.android24;
+    return '<p class="cfg-hint">One installation at one venue. Days 2–7 cost ' + money(rates.days2to7) +
+      ' each, then ' + money(rates.day8Plus) + ' per day from day 8. Staffing and extras are separate.</p>';
+  }
   return '<p class="cfg-hint">Full-day caps apply automatically. Day two onward gets 15% off booth hire.</p>';
 }
 
@@ -220,8 +229,9 @@ function eventSection(units, unit) {
   const source = copySource(units, unit);
   const copy = source ? '<button type="button" class="cfg-copy" data-cfg-copy>' + icon('copy') + 'Copy details from ' + escape(unitLabel(units, source)) + '</button>' : '';
   return '<section class="cfg-panel" aria-labelledby="cfg-event-title"><h2 class="cfg-sr" id="cfg-event-title">Event details</h2>' + copy +
-    '<p class="cfg-hire-rate"><strong data-cfg-hire-rate>' + money(boothHireRate(unit)) + '</strong> covers the first ' + RATE_CARD.includedHours +
-    ' hours each day. Eight- and twelve-hour packages cap longer bookings.</p>' +
+    '<p class="cfg-hire-rate"><strong data-cfg-hire-rate>' + money(boothHireRate(unit)) + '</strong>' +
+    (usesAndroidHire(unit) ? ' covers setup and the first day of digital stand hire.' :
+      ' covers the first ' + RATE_CARD.includedHours + ' hours each day. Eight- and twelve-hour packages cap longer bookings.') + '</p>' +
     renderVenue(unit) + '<p class="cfg-transport" data-cfg-transport>' + escape(transportLabel(unit, units)) + '</p>' +
     '<div class="cfg-input-grid">' + field(unit, 'startDate', 'Start date', 'date') +
     field(unit, 'endDate', 'End date', 'date', unit.startDate ? 'min="' + escape(unit.startDate) + '"' : '') + '</div><div class="cfg-input-grid">' +
@@ -310,7 +320,9 @@ function addonRow(unit, item) {
     props: 'Hats, novelty glasses and signs.',
     stanchions: 'Posts and belts for the guest line.',
   };
-  const description = descriptions[item.id];
+  const switchNote = item.id === 'printer' && usesAndroidHire({...unit, addons: []})
+    ? ' Printing switches the 24″ stand to booked-hour pricing.' : '';
+  const description = descriptions[item.id] + switchNote;
   const tip = item.id === 'queue' ? '<span class="cfg-network" data-cfg-email-tip' +
     (unit.addons.includes('email') ? '' : ' hidden') + '>Recommended for email so the next guest can start.</span>' : '';
   return '<label class="cfg-addon">' + visual + '<span class="cfg-choice-text"><strong>' + escape(item.name) + '</strong>' +
@@ -602,6 +614,14 @@ export function installConfig(root, { getUnits, getActiveId, setActive, getArtwo
       }
       if (key === 'venue') {
         unit.venueEmirate = '';
+      }
+    }
+    if (key === 'photoOutput' || key === 'experience') {
+      const size = root.querySelector('.cfg-size input[value="24"]');
+      if (size) {
+        const compact = {...unit, screenSize: 24};
+        size.closest('.cfg-size').querySelector('.cfg-rate').textContent =
+          money(boothHireRate(compact)) + (usesAndroidHire(compact) ? ' / first day' : ' / first 3 h');
       }
     }
     const part = Number(input.closest('[data-cfg]').dataset.cfgPart);

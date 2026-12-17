@@ -46,8 +46,54 @@ test('Incomplete schedules show the starting hire while remaining provisional',(
  const empty=createUnit('mirror');
  assert.equal(quoteEstimate([empty]).amount,1800);
  assert.equal(quoteEstimate([empty]).incomplete,true);
- assert.equal(quoteEstimate([createUnit('classic')]).amount,1400);
+ assert.equal(quoteEstimate([createUnit('classic')]).amount,950);
  const dated=unit({startTime:'',endTime:''});
  assert.equal(quoteEstimate([dated]).amount,1800*1.85+900+1000+400);
  assert.equal(priceQuote([dated]).total,null);
+});
+
+const stand = (extra = {}) => ({
+  ...createUnit('classic', 'stand'), experience:'aiPhoto', expectedGuests:100,
+  venue:'Mall - Abu Dhabi', startDate:'2026-12-19', endDate:'2027-01-04',
+  startTime:'10:00', endTime:'14:59', addons:['qr'], customArtwork:true, ...extra,
+});
+
+test('Digital 24-inch pricing agrees across configuration, estimate, review and print', () => {
+  const u = stand();
+  const q = priceQuote([u]);
+  assert.deepEqual(q.units[0].lines.map(l => l.amount), [950,1800,2250,50,100]);
+  assert.equal(q.subtotal,5150);
+  assert.equal(q.travelTotal,1000);
+  assert.equal(q.total,6500);
+  assert.equal(quoteEstimate([u]).amount,q.total);
+  assert.equal(priceQuote([stand({expectedGuests:1700})]).total,7300);
+  assert.equal(priceQuote([stand({staffing:'b3yond',staffHoursPerDay:4})]).total,11600);
+  assert.equal(priceQuote([stand({endDate:''})]).total,null);
+  assert.equal(quoteEstimate([stand({endDate:''})]).assumedDays,true);
+  assert.match(renderConfig([u], u.id, 1), /5,000 stand hire/);
+  for (const render of [renderReview,renderPrint]) {
+    const html = render([u]);
+    assert.match(html,/6,500/);
+    assert.doesNotMatch(html,/15%/);
+    assert.match(render([u],2,{quote:{...q,pricingPolicyVersion:2,total:29179.12}}),/29,179.12/);
+    assert.match(render([u],2,{quote:{...q,pricingPolicyVersion:2}}),/15% off hire/);
+  }
+});
+test('Only incremental stand days use the next tier. Other packages retain their rates', () => {
+  for (const [days,expected] of [[1,950],[2,1250],[7,2750],[8,2975],[17,5000],[30,7925]]) {
+    const date = new Date(Date.UTC(2026,11,18+days)).toISOString().slice(0,10);
+    for (const endTime of ['11:00','14:59','22:00','01:00']) {
+      for (const experience of ['frame','aiPhoto']) {
+        assert.equal(hirePricing(stand({endDate:date,endTime,experience})).total,expected);
+      }
+    }
+  }
+  for (const extra of [{experience:'aiVideo'},{addons:['printer']}]) {
+    assert.equal(hirePricing(stand(extra)).total,27679.12);
+  }
+  assert.equal(hirePricing(stand({screenSize:27})).daily,1995.83);
+  assert.equal(hirePricing(stand({screenSize:32})).daily,2095.83);
+  const pair = priceQuote([stand(),stand({id:'second'})]);
+  assert.equal(pair.total,11650);
+  assert.equal(pair.travelDays,2);
 });

@@ -39,6 +39,8 @@ export const RATE_CARD = {
   includedHours: 3,
   boothDay: { mirror: 1800, classic: 1400, grand: 2400 },
   displaySizePremiumDay: { 24: 0, 27: 100, 32: 200 },
+  // A compact digital stand stays in place. Price each additional day only once.
+  android24: { firstDay: 950, days2to7: 300, day8Plus: 225 },
   aiPhotoRate: 0.50,
   aiPhotoPrintRate: 1.50,
   customArtworkSetup: 350,
@@ -279,8 +281,26 @@ function validRate(value) {
   return typeof value === 'number' && Number.isFinite(value) && value >= 0;
 }
 
+// Quote Studio identifies the compact Android setup by size and output.
+// Show its starting price before the customer chooses a photo experience.
+export function usesAndroidHire(unit) {
+  return unit.type === 'classic' && (unit.screenSize ?? 24) === 24 &&
+    ['', 'frame', 'aiPhoto'].includes(unit.experience ?? '') &&
+    !(Array.isArray(unit.addons) && unit.addons.includes('printer'));
+}
+
+function androidHire(days, rates) {
+  const {firstDay, days2to7, day8Plus} = rates.android24 ?? RATE_CARD.android24;
+  const lines = [line('24″ Android stand · first day and setup', days === null ? null : 1, firstDay, 'day')];
+  if (days > 1) lines.push(line(days === 2 ? 'Stand hire · day 2' : 'Stand hire · days 2–' + Math.min(7, days), Math.min(6, days - 1), days2to7, 'day'));
+  if (days > 7) lines.push(line('Stand hire · from day 8', days - 7, day8Plus, 'day'));
+  const total = lines.some(item => item.amount === null) ? null : money(lines.reduce((sum, item) => sum + item.amount, 0));
+  return {daily: lines[0].rate, discount: 0, total, lines};
+}
+
 export function hirePricing(unit, rates = RATE_CARD) {
   const {days, hoursPerDay} = scheduleInfo(unit);
+  if (usesAndroidHire(unit)) return androidHire(days, rates);
   const base = boothHireRate(unit, rates);
   const premium = unit.type === 'classic' ? (rates.displaySizePremiumDay?.[unit.screenSize ?? 24] ?? 0) : 0;
   const cap8 = rates.fullDay8?.[unit.type];
@@ -299,6 +319,7 @@ export function hirePricing(unit, rates = RATE_CARD) {
 }
 
 export function boothHireRate(unit, rates = RATE_CARD) {
+  if (usesAndroidHire(unit)) return androidHire(1, rates).daily;
   const baseRate = rates.boothDay?.[unit.type];
   if (!validRate(baseRate)) return null;
   if (unit.type !== 'classic') return baseRate;
@@ -333,7 +354,7 @@ export function priceUnit(unit, rates = RATE_CARD) {
   const experience = EXPERIENCES.find(item => item.id === unit.experience);
   const hireLabel = unit.type === 'classic' ? 'Display Stand (' + (unit.screenSize ?? 24) + '″)' : booth?.name || 'Booth hire';
   const hire = hirePricing(unit, rates);
-  const lines = [line(hireLabel + ' · booked-hours package', days, hire.daily, 'day')];
+  const lines = hire.lines ?? [line(hireLabel + ' · booked-hours package', days, hire.daily, 'day')];
   if (hire.discount > 0) {
     lines.push(line('Multi-day hire saving · 15% from day two', 1, hire.discount, 'booking', -1));
   }
@@ -470,7 +491,7 @@ export function priceQuote(units, rates = RATE_CARD, artworkCount = 2) {
   const knownTotal = (subtotal ?? 0) + (bookingTotal ?? 0) + (travelTotal ?? 0);
   const requiresReview = results.some(result => result.requiresReview) ||
     (boothDays > 0 && knownTotal > rates.autoQuoteDayLimit * boothDays);
-  return { pricingPolicyVersion: 2, requiresReview, units: results, subtotal, bookingLines, travelDays, travelTotal, travelLines, travelPending, total };
+  return { pricingPolicyVersion: 3, requiresReview, units: results, subtotal, bookingLines, travelDays, travelTotal, travelLines, travelPending, total };
 }
 
 export function quoteEstimate(units, rates = RATE_CARD, artworkCount = 2) {

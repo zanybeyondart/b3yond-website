@@ -1,4 +1,4 @@
-import { ADDONS, DELIVERY_OPTIONS, EXPERIENCES, RATE_CARD, generationInfo, getBooth, priceQuote, quoteEstimate, scheduleInfo, staffingInfo } from './model.js';
+import { ADDONS, DELIVERY_OPTIONS, EXPERIENCES, RATE_CARD, generationInfo, getBooth, priceQuote, quoteEstimate, scheduleInfo, staffingInfo, usesAndroidHire } from './model.js';
 
 const currency = new Intl.NumberFormat('en-AE', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 const fractionalCurrency = new Intl.NumberFormat('en-AE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -162,10 +162,12 @@ function quotationTotals(quote, estimate, showTotal) {
   return '<dl class="rv-tally">' + subtotal + booking + travel + total + '</dl>';
 }
 
-function terms(units, collapsed = false, legacy = false) {
+function terms(units, collapsed, version) {
+  const legacy = !version;
+  const android = version >= 3 && units.some(usesAndroidHire);
   const policies = [
-    ['Access and setup', 'Provide venue access and power by the agreed reporting time. Standard setup starts two hours before opening each day. Earlier staffed reporting costs ' + amount(RATE_CARD.earlySetupHour) + ' per hour per booth. Arrange unattended early installation separately.'],
-    ['Event extensions', legacy ? 'Extra booth time is AED 400 per hour per booth, subject to approval and availability. Unlimited AI output and extended staff shifts are recalculated for the new hours.' : 'Booked-hour packages include automatic full-day caps and 15% off hire from day two. Extensions require approval and a revised quotation.'],
+    ['Access and setup', android ? 'Provide power and access two hours before opening. The Android stand stays securely on site between days. Daily reinstallation requires a separate quote.' : 'Provide venue access and power by the agreed reporting time. Standard setup starts two hours before opening each day. Earlier staffed reporting costs ' + amount(RATE_CARD.earlySetupHour) + ' per hour per booth. Arrange unattended early installation separately.'],
+    ['Event extensions', android ? 'Android hire uses the daily tiers shown. Other booths retain their booked-hour rates. Changes to dates or scope require approval and a revised quote.' : legacy ? 'Extra booth time is AED 400 per hour per booth, subject to approval and availability. Unlimited AI output and extended staff shifts are recalculated for the new hours.' : 'Booked-hour packages include automatic full-day caps and 15% off hire from day two. Extensions require approval and a revised quotation.'],
     ['Staffing', 'Remote technical support is included. B3YOND promoters are charged at ' + amount(RATE_CARD.promoterHour) + ' per person-hour for booked shifts. The client supplies a promoter for any remaining opening hours.'],
     ['Connectivity', 'Provide reliable Wi-Fi for AI generation, email delivery and QR downloads. Framed photos can be captured offline.'],
     ['Transport', 'Transport is shared across booths at the same venue. Any pending transport rate will be confirmed before booking.'],
@@ -205,7 +207,7 @@ export function renderReview(units, artworkCount = 2, saved = null) {
   return '<div class="rv-stack"><section class="rv-total"><div><h2>' +
     (quote.requiresReview ? 'Custom quote required' : quote.total == null ? 'Priced so far before VAT' : 'Estimate before VAT') + '</h2><strong>' + (manual ? 'Contact B3YOND' : escape(amount(estimate))) + '</strong>' +
     (quote.travelPending ? '<p>Transport still to confirm.</p>' : '') + '</div>' +
-    (manual ? '<p>B3YOND will confirm a tailored price for the selected volume or staffing.</p>' : quotationTotals(quote, estimate, false)) + '</section>' + panels.join('') + terms(units, true, Boolean(saved && !quote.pricingPolicyVersion)) + '</div>';
+    (manual ? '<p>B3YOND will confirm a tailored price for the selected volume or staffing.</p>' : quotationTotals(quote, estimate, false)) + '</section>' + panels.join('') + terms(units, true, quote.pricingPolicyVersion) + '</div>';
 }
 
 export function renderPrint(units, artworkCount = 2, saved = null) {
@@ -223,7 +225,7 @@ export function renderPrint(units, artworkCount = 2, saved = null) {
       '<div class="rv-doc-meta"><span>' + escape(date) + '</span><span>Page ' + (index + 1) + ' of ' + pages + '</span></div>' +
       '<h1>' + title + '</h1>' + body + '</div></article>';
   };
-  const finalSection = (manual ? '<p>Custom quote required. Pricing is pending confirmation by B3YOND.</p>' : quotationTotals(quote, estimate, true)) + terms(units, false, Boolean(saved && !quote.pricingPolicyVersion));
+  const finalSection = (manual ? '<p>Custom quote required. Pricing is pending confirmation by B3YOND.</p>' : quotationTotals(quote, estimate, true)) + terms(units, false, quote.pricingPolicyVersion);
   const sheets = units.map((unit, i) => sheet(i, quote.requiresReview ? 'Estimate for review' : 'Photo booth quotation',
     '<h2>' + escape(boothLabel(units, unit)) + '</h2>' + detailList(unit) + productionPlan(unit, saved ? quote.units[i] : null) + '<h3>Price breakdown</h3>' +
     (manual ? '<p>Pricing requires confirmation.</p>' : breakdown(quote.units[i])) + (i === units.length - 1 && !separateSummary ? finalSection : '')));
