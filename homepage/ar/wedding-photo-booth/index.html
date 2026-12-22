@@ -15,9 +15,9 @@
 <meta property="og:url" content="https://b3yond.ae/ar/wedding-photo-booth/"><meta property="og:type" content="website">
 <meta property="og:image" content="https://b3yond.ae/studio/field/portrait-print.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="/studio/field/portrait-print.webp">
-<link rel="stylesheet" href="/studio/rentals/style.css">
+<link rel="stylesheet" href="/studio/rentals/style.css?rev=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "فوتو بوث للأعراس في الإمارات", "serviceType": "فوتو بوث للأعراس", "description": "اختر مرآة تصوير كاملة لقاعة الزفاف أو منصة صغيرة لمنطقة الاستقبال. نضيف الاسمين وتاريخ الزفاف على إطار الصور.", "url": "https://b3yond.ae/ar/wedding-photo-booth/", "image": "https://b3yond.ae/studio/field/portrait-camera.webp", "provider": {"@type": "Organization", "@id": "https://b3yond.ae/#organization", "name": "B3YOND", "url": "https://b3yond.ae/", "logo": "https://b3yond.ae/studio/b3yond-white.png", "telephone": "+971504509366", "email": "info@b3yond.ae", "sameAs": ["https://www.instagram.com/b3yond.ae/"]}, "areaServed": [{"@type": "City", "name": "دبي"}, {"@type": "City", "name": "أبوظبي"}, {"@type": "City", "name": "عجمان"}, {"@type": "City", "name": "الشارقة"}]}</script>
-<script defer src="/studio/rentals/booking.js"></script>
+<script defer src="/studio/rentals/booking.js?rev=2"></script>
 </head>
 <body>
 <header class="wrap"><a href="/" class="logo"><img src="/studio/b3yond-white.png" width="500" height="174" alt="B3YOND"></a>
@@ -26,30 +26,41 @@
 <main>
 <div class="wrap">
 <section class="hero">
-<div><div class="tag">بيوند · تجارب الفعاليات</div>
-<h1>فوتو بوث للأعراس <em>في الإمارات</em></h1><p class="lede">اختر مرآة تصوير كاملة لقاعة الزفاف أو منصة صغيرة لمنطقة الاستقبال. نضيف الاسمين وتاريخ الزفاف على إطار الصور.</p>
-<div class="actions"><a class="button" href="#book">طلب التوفر <span class="arrow" aria-hidden="true">↗</span></a><a class="button outline" href="#booths">عرض الأسعار</a></div></div>
+<div><h1>فوتو بوث للأعراس <em>في الإمارات</em></h1><p class="lede">قدّم لضيوفك صورة مطبوعة أو رقمية تحمل اسميكما وتاريخ العرس.</p>
+<div class="base">المنصة من 950 درهم · المرآة من 1,800 درهم</div><small>سعر الإيجار قبل النقل والإضافات والضريبة.</small>
+<div class="actions"><a class="button" href="#booths">قارن الأسعار <span aria-hidden="true">↓</span></a><a class="button outline" href="#book">طلب التوفر</a></div></div>
 <div class="screen"><video controls muted playsinline preload="none" aria-label="شاهد التجربة" poster="/studio/field/portrait-print.webp" src="/studio/field/portrait-print.mp4"></video>
 <button hidden id="play"><span aria-hidden="true">▶</span>شاهد التجربة</button></div>
 </section>
-<div class="territory"><span>أين تقام فعاليتك؟</span><a href="/ar/photo-booth/dubai/">دبي</a><a href="/ar/photo-booth/abu-dhabi/">أبوظبي</a><a href="/ar/photo-booth/ajman/">عجمان</a><a href="/ar/photo-booth/sharjah/">الشارقة</a></div>
 </div>
 <section class="section paper" id="booths"><div class="wrap">
-<div class="bar"><h2>قارن بين الأجهزة</h2><a class="link" href="/quote-studio/photo-booth/">احسب التكلفة <span class="arrow" aria-hidden="true">↗</span></a></div>
-<div class="duo"><article class="card">
-<img class="stand" alt="منصة رقمية" src="/quote-studio/photo-booth/assets/classic.webp" loading="lazy">
-<h3>منصة التصوير الرقمية</h3><strong>الإيجار من 950 درهماً</strong>
-<p>يشمل اليوم الأول وتركيب منصة 24 بوصة دون طابعة. تناسب المساحات الصغيرة، مع إمكانية إضافة التحميل برمز QR أو الإرسال بالبريد. تختلف الأسعار للشاشات الأكبر والطباعة والفيديو.</p>
-<a href="#book" data-pick="1">اختر المنصة <span class="arrow" aria-hidden="true">↗</span></a></article>
+<div class="bar"><h2>كم تبلغ التكلفة؟</h2><a class="link" href="/quote-studio/photo-booth/">فعالية أطول أو فيديو بالذكاء الاصطناعي؟ <span class="arrow" aria-hidden="true">↗</span></a></div>
+<p class="intro">قارن تكلفة ثلاث ساعات مع مشرف من طرفكم. يشمل التقديران النقل والتركيب قبل ضريبة القيمة المضافة.</p>
+<div class="price-inputs" id="controls" hidden>
+<label>موقع الفعالية<select id="area"><option value="Dubai" selected>دبي</option><option value="Abu Dhabi">أبوظبي</option><option value="Ajman">عجمان</option><option value="Sharjah">الشارقة</option></select></label>
+<label>نوع الصورة<select id="effect"><option value="0" selected>إطار مخصص</option><option value="1">بورتريه بالذكاء الاصطناعي</option></select></label>
+<label>عدد الضيوف<input id="count" type="number" value="100" min="1" max="999999" inputmode="numeric"></label>
+</div>
+<p class="calc-note" id="scope" aria-live="polite">مثال لـ100 ضيف في دبي · إطار مخصص</p>
+<div class="duo">
+<article class="card"><img class="stand" alt="منصة رقمية" src="/quote-studio/photo-booth/assets/classic.webp" loading="lazy">
+<div class="cardbody"><div class="tag">تحميل برمز QR</div>
+<h3>منصة رقمية</h3><strong id="standTotal">1,250 درهم</strong>
+<p>شاشة لمس 24 بوصة. يمسح الضيف رمز QR لحفظ الصورة على هاتفه دون طابعة.</p>
+<small id="standNote">يشمل تجهيز رمز QR والنقل.</small>
+<a class="pick" href="#book" data-pick="1">اختر المنصة <span class="arrow" aria-hidden="true">↗</span></a></div></article>
 <article class="card"><img src="/quote-studio/photo-booth/assets/mirror-wide.webp" alt="مرآة تفاعلية" loading="lazy">
-<h3>مرآة تفاعلية</h3><strong>الإيجار من 1,800 درهم</strong>
-<p>يشمل إيجار المرآة لمدة تصل إلى ثلاث ساعات وتجهيز الطابعة والبريد الإلكتروني. تناسب المرآة الصور الجماعية والإطلالات الرسمية. تُحسب جلسات الذكاء الاصطناعي بشكل منفصل.</p>
-<a href="#book" data-pick="2">اختر المرآة <span class="arrow" aria-hidden="true">↗</span></a></article></div>
-<p class="note">أسعار الإيجار الأساسية قبل ضريبة القيمة المضافة. تتغيّر التكلفة حسب النقل وجلسات الذكاء الاصطناعي والتصميم والمشرفين والإضافات. حاسبة الأسعار بالإنجليزية وبالدرهم الإماراتي.</p>
+<div class="cardbody"><div class="tag">طباعة وبريد إلكتروني</div>
+<h3>مرآة تفاعلية</h3><strong id="mirrorTotal">2,000 درهم</strong>
+<p>مرآة بطول كامل للصور الجماعية والإطلالات الرسمية. يستلم الضيوف نسخة مطبوعة وأخرى عبر البريد الإلكتروني.</p>
+<small id="mirrorNote">يشمل الطابعة وتجهيز البريد الإلكتروني والنقل.</small>
+<a class="pick" href="#book" data-pick="2">اختر المرآة <span class="arrow" aria-hidden="true">↗</span></a></div></article>
+</div>
+<div class="note">يُحسب التصميم الخاص والطاقم الإضافي بشكل منفصل. لتواريخ متعددة أو فيديو أو عدد ساعات مختلف، استخدم <a href="/quote-studio/photo-booth/">حاسبة الأسعار بالإنجليزية</a>.</div>
 </div></section>
 <section class="section wrap"><div class="bar"><h2>ما يحصل عليه ضيوفك</h2><a class="link" href="/quote-studio/photo-booth/assets/ai-video-event-sample.mp4">شاهد نموذج فيديو <span class="arrow" aria-hidden="true">↗</span></a></div>
 <div class="samples"><article class="sample"><img src="/quote-studio/photo-booth/assets/frame-poster.webp" class="" loading="lazy" alt="إطار مخصص"><div><h3>إطار مخصص</h3><p>احتفظ بالصورة الأصلية وأضف شعارك أو تاريخ الفعالية أو الحرفين الأولين للعروسين.</p></div></article><article class="sample"><img src="/quote-studio/photo-booth/assets/photo-poster.webp" class="portrait" loading="lazy" alt="بورتريه بالذكاء الاصطناعي"><div><h3>بورتريه بالذكاء الاصطناعي</h3><p>امنح الضيوف خيارات من مشاهد مستوحاة من حملتك أو موقعك أو مناسبتك.</p></div></article><article class="sample"><img src="/quote-studio/photo-booth/assets/ai-video-event-poster.webp" class="" loading="lazy" alt="فيديو بالذكاء الاصطناعي"><div><h3>فيديو بالذكاء الاصطناعي</h3><p>حوّل صورة واحدة إلى فيديو مدته 5 أو 10 أو 15 ثانية يمكن تحميله على الهاتف.</p></div></article></div></section>
-<section class="paper section"><div class="story wrap">
+<div class="wrap territory"><span>مواقع الفعاليات</span><a href="/ar/photo-booth/dubai/">دبي</a><a href="/ar/photo-booth/abu-dhabi/">أبوظبي</a><a href="/ar/photo-booth/ajman/">عجمان</a><a href="/ar/photo-booth/sharjah/">الشارقة</a></div><section class="paper section"><div class="story wrap">
 <img src="/studio/field/portrait-print.webp" alt="استلام صورة مطبوعة من الجهاز" loading="lazy">
 <div><div class="tag">تخطيط الفعالية</div><h2>صورة تذكارية بتصميم الدعوة</h2><p>أرسل جزءاً من تصميم الدعوة والألوان والكتابة الصحيحة للاسمين. يترك الإطار البسيط مساحة للصور الجماعية. اختر مكاناً بعيداً عن المدخل ليتمكّن الضيوف من التصوير دون تعطيل حركة الدخول.</p>
 <a href="/ai-events.pdf">شاهد أعمالنا (PDF) <span class="arrow" aria-hidden="true">↗</span></a></div></div></section>
@@ -61,12 +72,12 @@
 <form id="request" action="#book" autocomplete="off">
 <label>الإمارة<select name="city" required><option value="" disabled selected>اختر الإمارة</option><option value="0">دبي</option><option value="1">أبوظبي</option><option value="2">عجمان</option><option value="3">الشارقة</option><option value="4">إمارة أخرى</option></select></label>
 <label>تاريخ الفعالية<input type="date" name="when" required></label>
-<label>الموقع أو المنطقة<input name="venue" maxlength="100" required pattern=".*[^ ].*" placeholder="اسم الموقع أو غير محدد"></label>
+<label>الموقع (اختياري)<input name="venue" maxlength="100" placeholder="اسم الموقع أو المنطقة"></label>
 <label>عدد الضيوف المتوقع<input name="guests" type="number" min="1" max="999999" inputmode="numeric" placeholder="100" required></label>
 <label>الجهاز<select name="setup"><option value="0">ساعدني في الاختيار</option><option value="1">منصة رقمية</option><option value="2" selected>مرآة تفاعلية</option></select></label>
 <label>التجربة<select name="experience"><option value="0" selected>إطار مخصص</option><option value="1">بورتريه بالذكاء الاصطناعي</option><option value="2">فيديو بالذكاء الاصطناعي</option><option value="3">ساعدني في الاختيار</option></select></label>
 <label style="grid-column:1/-1">الساعات والملاحظات (اختياري)<input name="hours" maxlength="220" placeholder="من ٦ إلى ٩ مساءً، صور مطبوعة، ليلتان"></label>
-<small>راجع الرسالة في واتساب أو تطبيق البريد واضغط إرسال. يثبت الحجز بعد تأكيد فريقنا فقط.</small>
+<small id="picked" hidden></small><small>راجع الرسالة في واتساب أو تطبيق البريد واضغط إرسال. يثبت الحجز بعد تأكيد فريقنا فقط.</small>
 <div class="actions"><button type="submit" class="button" value="whatsapp">افتح واتساب <span class="arrow" aria-hidden="true">↗</span></button><button type="submit" class="button outline" value="email">راسلنا بالبريد</button></div>
 <noscript><style>#request .actions{display:none}</style><a href="https://wa.me/971504509366?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%A8%D9%8A%D9%88%D9%86%D8%AF%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AD%D8%AC%D8%B2%20%D9%81%D9%88%D8%AA%D9%88%20%D8%A8%D9%88%D8%AB%20%D9%84%D9%84%D8%B9%D8%B1%D8%B3.%0Ahttps%3A%2F%2Fb3yond.ae%2Far%2Fwedding-photo-booth%2F">تواصل عبر واتساب</a></noscript>
 </form></section>

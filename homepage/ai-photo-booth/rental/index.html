@@ -15,9 +15,9 @@
 <meta property="og:url" content="https://b3yond.ae/ai-photo-booth/rental/"><meta property="og:type" content="website">
 <meta property="og:image" content="https://b3yond.ae/studio/field/portrait-camera.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="/studio/field/portrait-camera.webp">
-<link rel="stylesheet" href="/studio/rentals/style.css">
+<link rel="stylesheet" href="/studio/rentals/style.css?rev=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "AI photo booth rental in the UAE", "serviceType": "AI photo booth", "description": "Turn a guest photo into an illustrated portrait inspired by your brand. Choose the scenery and styling, then offer a printed keepsake or a download by QR code.", "url": "https://b3yond.ae/ai-photo-booth/rental/", "image": "https://b3yond.ae/studio/field/portrait-camera.webp", "provider": {"@type": "Organization", "@id": "https://b3yond.ae/#organization", "name": "B3YOND", "url": "https://b3yond.ae/", "logo": "https://b3yond.ae/studio/b3yond-white.png", "telephone": "+971504509366", "email": "info@b3yond.ae", "sameAs": ["https://www.instagram.com/b3yond.ae/"]}, "areaServed": [{"@type": "City", "name": "Dubai"}, {"@type": "City", "name": "Abu Dhabi"}, {"@type": "City", "name": "Ajman"}, {"@type": "City", "name": "Sharjah"}]}</script>
-<script defer src="/studio/rentals/booking.js"></script>
+<script defer src="/studio/rentals/booking.js?rev=2"></script>
 </head>
 <body>
 <header class="wrap"><a href="/" class="logo"><img src="/studio/b3yond-white.png" width="500" height="174" alt="B3YOND"></a>
@@ -26,31 +26,42 @@
 <main>
 <div class="wrap">
 <section class="hero">
-<div><div class="tag">B3YOND · Event experiences</div>
-<h1>AI photo booth <em>rental in the UAE</em></h1><p class="lede">Turn a guest photo into an illustrated portrait inspired by your brand. Choose the scenery and styling, then offer a printed keepsake or a download by QR code.</p>
-<div class="actions"><a class="button" href="#book">Check availability <span class="arrow" aria-hidden="true">↗</span></a><a class="button outline" href="#booths">See prices</a></div></div>
+<div><h1>AI photo booth <em>rental in the UAE</em></h1><p class="lede">Turn a guest photo into an illustrated portrait. Choose a QR download or a printed keepsake.</p>
+<div class="base">Stand from AED 950 · Mirror from AED 1,800</div><small>Base hire before transport, extras and VAT.</small>
+<div class="actions"><a class="button" href="#booths">Compare prices <span aria-hidden="true">↓</span></a><a class="button outline" href="#book">Check availability</a></div></div>
 <div class="screen"><video controls muted playsinline preload="none" aria-label="Watch the booth" poster="/studio/field/portrait-camera.webp" src="/studio/field/portrait-camera.mp4"></video>
 <button hidden id="play"><span aria-hidden="true">▶</span>Watch the booth</button></div>
 </section>
-<div class="territory"><span>Where is your event?</span><a href="/photo-booth/dubai/">Dubai</a><a href="/photo-booth/abu-dhabi/">Abu Dhabi</a><a href="/photo-booth/ajman/">Ajman</a><a href="/photo-booth/sharjah/">Sharjah</a></div>
 </div>
 <section class="section paper" id="booths"><div class="wrap">
-<div class="bar"><h2>Compare the booths</h2><a class="link" href="/quote-studio/photo-booth/">Get an estimate <span class="arrow" aria-hidden="true">↗</span></a></div>
-<div class="duo"><article class="card">
-<img class="stand" alt="Digital stand" src="/quote-studio/photo-booth/assets/classic.webp" loading="lazy">
-<h3>Digital stand</h3><strong>Hire from AED 950</strong>
-<p>First day and setup for a 24-inch stand without a printer. Ideal for a compact space. Add QR or email delivery for photos. Larger screens, printing and video use different rates.</p>
-<a href="#book" data-pick="1">Choose the stand <span class="arrow" aria-hidden="true">↗</span></a></article>
+<div class="bar"><h2>What will it cost?</h2><a class="link" href="/quote-studio/photo-booth/">Longer event or AI video? <span class="arrow" aria-hidden="true">↗</span></a></div>
+<p class="intro">Compare a three-hour event with your own host. Both estimates include transport and setup, before VAT.</p>
+<div class="price-inputs" id="controls" hidden>
+<label>Event location<select id="area"><option value="Dubai" selected>Dubai</option><option value="Abu Dhabi">Abu Dhabi</option><option value="Ajman">Ajman</option><option value="Sharjah">Sharjah</option></select></label>
+<label>Photo style<select id="effect"><option value="0">Branded frame</option><option value="1" selected>AI portrait</option></select></label>
+<label>Guests<input id="count" type="number" value="100" min="1" max="999999" inputmode="numeric"></label>
+</div>
+<p class="calc-note" id="scope" aria-live="polite">Example for 100 guests in Dubai · AI portrait</p>
+<div class="duo">
+<article class="card"><img class="stand" alt="Digital stand" src="/quote-studio/photo-booth/assets/classic.webp" loading="lazy">
+<div class="cardbody"><div class="tag">QR downloads</div>
+<h3>Digital stand</h3><strong id="standTotal">AED 1,300</strong>
+<p>24″ touchscreen. Guests scan a code to save their photo on their phone. No printer required.</p>
+<small id="standNote">Includes QR setup and transport.</small>
+<a class="pick" href="#book" data-pick="1">Choose the stand <span class="arrow" aria-hidden="true">↗</span></a></div></article>
 <article class="card"><img src="/quote-studio/photo-booth/assets/mirror-wide.webp" alt="Mirror booth" loading="lazy">
-<h3>Mirror booth</h3><strong>Hire from AED 1,800</strong>
-<p>Up to three hours of mirror hire with printer and email setup included. The full-length mirror works well for group portraits and formal outfits. AI sessions are priced separately.</p>
-<a href="#book" data-pick="2">Choose the mirror <span class="arrow" aria-hidden="true">↗</span></a></article></div>
-<p class="note">Base hire before VAT. Transport, AI sessions, custom artwork, promoters and optional extras can change the total. Quote Studio calculates your estimate in AED in English.</p>
+<div class="cardbody"><div class="tag">Prints and email</div>
+<h3>Mirror booth</h3><strong id="mirrorTotal">AED 2,150</strong>
+<p>Full-length mirror for groups and formal outfits. Guests can collect a print and get a copy by email.</p>
+<small id="mirrorNote">Includes printer, email setup and transport.</small>
+<a class="pick" href="#book" data-pick="2">Choose the mirror <span class="arrow" aria-hidden="true">↗</span></a></div></article>
+</div>
+<div class="note">Custom artwork and extra staff are priced separately. For multiple dates, video or different hours, use <a href="/quote-studio/photo-booth/">Quote Studio</a>.</div>
 </div></section>
 <section class="section wrap"><div class="bar"><h2>What guests take home</h2><a class="link" href="/quote-studio/photo-booth/assets/ai-video-event-sample.mp4">Watch a sample AI video <span class="arrow" aria-hidden="true">↗</span></a></div>
 <div class="samples"><article class="sample"><img src="/quote-studio/photo-booth/assets/frame-poster.webp" class="" loading="lazy" alt="Branded frame"><div><h3>Branded frame</h3><p>Keep the original photo and add your logo, event date or wedding monogram.</p></div></article><article class="sample"><img src="/quote-studio/photo-booth/assets/photo-poster.webp" class="portrait" loading="lazy" alt="AI portrait"><div><h3>AI portrait</h3><p>Give guests a choice of scenes based on your campaign, venue or celebration.</p></div></article><article class="sample"><img src="/quote-studio/photo-booth/assets/ai-video-event-poster.webp" class="" loading="lazy" alt="AI video"><div><h3>AI video</h3><p>Turn one photo into a 5, 10 or 15-second clip to download on a phone.</p></div></article></div></section>
-<section class="paper section"><div class="story wrap">
-<img src="/studio/field/on-site.webp" alt="Two illustrated portrait choices on a booth screen" loading="lazy">
+<div class="wrap territory"><span>Event locations</span><a href="/photo-booth/dubai/">Dubai</a><a href="/photo-booth/abu-dhabi/">Abu Dhabi</a><a href="/photo-booth/ajman/">Ajman</a><a href="/photo-booth/sharjah/">Sharjah</a></div><section class="paper section"><div class="story wrap">
+<img src="/studio/field/portrait-print.webp" alt="A guest collecting a photo print" loading="lazy">
 <div><div class="tag">Event planning</div><h2>One camera, several looks</h2><p>For Special Olympics UAE, we created storybook and collage portraits for Unified Champion Schools. For your event we can start with a campaign image, a venue or a local landmark and design a choice of looks around it.</p>
 <a href="/ai-events.pdf">View our event portfolio (PDF) <span class="arrow" aria-hidden="true">↗</span></a></div></div></section>
 <section id="book" class="booking section wrap">
@@ -61,12 +72,12 @@
 <form id="request" action="#book" autocomplete="off">
 <label>Emirate<select name="city" required><option value="" disabled selected>Choose your emirate</option><option value="0">Dubai</option><option value="1">Abu Dhabi</option><option value="2">Ajman</option><option value="3">Sharjah</option><option value="4">Other UAE location</option></select></label>
 <label>Event date<input type="date" name="when" required></label>
-<label>Venue or area<input name="venue" maxlength="100" required pattern=".*[^ ].*" placeholder="Venue name or TBD"></label>
+<label>Venue (optional)<input name="venue" maxlength="100" placeholder="Venue or area"></label>
 <label>Expected guests<input name="guests" type="number" min="1" max="999999" inputmode="numeric" placeholder="100" required></label>
 <label>Booth<select name="setup"><option value="0" selected>Help me choose</option><option value="1">Digital stand</option><option value="2">Mirror booth</option></select></label>
 <label>Experience<select name="experience"><option value="0">Branded frame</option><option value="1" selected>AI portrait</option><option value="2">AI video</option><option value="3">Help me choose</option></select></label>
 <label style="grid-column:1/-1">Hours and notes (optional)<input name="hours" maxlength="220" placeholder="6–9 pm, printed photos, two evenings"></label>
-<small>Review the message in WhatsApp or your email app, then press send. Your date is reserved only after confirmation.</small>
+<small id="picked" hidden></small><small>Review the message in WhatsApp or your email app, then press send. Your date is reserved only after confirmation.</small>
 <div class="actions"><button type="submit" class="button" value="whatsapp">Open WhatsApp <span class="arrow" aria-hidden="true">↗</span></button><button type="submit" class="button outline" value="email">Email us</button></div>
 <noscript><style>#request .actions{display:none}</style><a href="https://wa.me/971504509366?text=Hi%20B3YOND%2C%20could%20you%20check%20availability%20for%20an%20AI%20photo%20booth%3F%0Ahttps%3A%2F%2Fb3yond.ae%2Fai-photo-booth%2Frental%2F">Contact us on WhatsApp</a></noscript>
 </form></section>

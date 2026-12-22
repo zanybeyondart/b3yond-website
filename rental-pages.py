@@ -102,13 +102,19 @@ def page(k):
     where=t('Choose your emirate','اختر الإمارة')
     towns=[city(x) for x in cities]+[t('Other UAE location','إمارة أخرى')]
     city_options=('<option value="" disabled selected>'+where+'</option>' if k not in cities else '')+options(towns,list(cities).index(k) if k in cities else -1)
-    example=''
-    if k in cities:
-        tr=cities[k][2]
-        example=f"""<div class="example"><h3>{t('A three-hour event in ','مثال لفعالية مدتها ثلاث ساعات في ')+city(k)}</h3>
-        <p>{t(f'For 100 guests, a 24″ digital stand with a branded frame, QR delivery and your own host comes to <b>AED {1050+tr:,}</b> before VAT. That includes AED 950 hire, AED 100 for QR setup and AED {tr} for transport. With 100 digital AI portraits instead, the estimate is <b>AED {1100+tr:,}</b>. Both examples exclude custom artwork, printing and extra staff.',f'لـ100 ضيف مع مشرف من طرفكم وإطار مخصص وتحميل عبر QR، تبلغ التكلفة التقديرية <b>{1050+tr:,} درهماً</b> قبل الضريبة. تشمل 950 درهماً لإيجار منصة 24 بوصة و100 درهم لتفعيل التحميل و{tr} درهماً للنقل. عند اختيار 100 صورة رقمية بالذكاء الاصطناعي بدلاً من الإطار تصبح التكلفة <b>{1100+tr:,} درهماً</b>. لا يشمل المثالان تصميم رسومات خاصة أو الطباعة أو طاقماً إضافياً.')}</p></div>"""
-    visual={'ajman':'ajman-portraits','home':'ajman-portraits','sharjah':'portrait-print','wedding':'portrait-print','abu-dhabi':'on-site','ai':'on-site','corporate':'portrait-print','dubai':'on-site'}[k]
-    caption={'ajman-portraits':t('Illustrated Eid Al Etihad portraits for Ajman Civil Defence','نماذج بورتريه عيد الاتحاد للدفاع المدني بعجمان'),'portrait-print':t('A guest collecting a photo print','استلام صورة مطبوعة من الجهاز'),'on-site':t('Two illustrated portrait choices on a booth screen','خياران لصور مرسومة على شاشة الجهاز')}[visual]
+    visual='ajman-portraits' if k in ('ajman','home') else 'portrait-print'
+    caption=t('Illustrated Eid Al Etihad portraits for Ajman Civil Defence','نماذج بورتريه عيد الاتحاد للدفاع المدني بعجمان') if visual=='ajman-portraits' else t('A guest collecting a photo print','استلام صورة مطبوعة من الجهاز')
+    area=k if k in cities else 'dubai'
+    portrait=k=='ai'
+    journey=t('Mirror prints or digital photos? Compare both for your event in seconds.','صورة مطبوعة من المرآة أم صورة رقمية؟ قارن الخيارين لفعاليتك في ثوانٍ.')
+    if k=='ai':journey=t('Turn a guest photo into an illustrated portrait. Choose a QR download or a printed keepsake.','حوّل صورة ضيفك إلى بورتريه مرسوم ليحمّله برمز QR أو يأخذه مطبوعاً.')
+    if k=='wedding':journey=t('Give guests a printed portrait or a digital copy with your names and wedding date.','قدّم لضيوفك صورة مطبوعة أو رقمية تحمل اسميكما وتاريخ العرس.')
+    if k=='corporate':journey=t('Create branded portraits for your exhibition, conference or product launch.','قدّم صوراً بهوية علامتك في معرض أو مؤتمر أو حفل إطلاق منتج.')
+    estimator_cities="".join(f'<option value="{v[0]}"'+(' selected' if key==area else '')+'>'+city(key)+'</option>' for key,v in cities.items())
+    initial=[1050+cities[area][2]+(50 if portrait else 0),1800+cities[area][2]+(150 if portrait else 0)]
+    def money(n):return t(f'AED {n:,}',f'{n:,} درهم')
+    from_label=t('Stand from AED 950 · Mirror from AED 1,800','المنصة من 950 درهم · المرآة من 1,800 درهم')
+    base_note=t('Base hire before transport, extras and VAT.','سعر الإيجار قبل النقل والإضافات والضريبة.')
     film='portrait-print' if k in ('sharjah','wedding') else 'portrait-camera'
     feature=t('Watch the booth','شاهد التجربة')
     photos=[('frame-poster','',looks[0],t('Keep the original photo and add your logo, event date or wedding monogram.','احتفظ بالصورة الأصلية وأضف شعارك أو تاريخ الفعالية أو الحرفين الأولين للعروسين.')),
@@ -133,9 +139,9 @@ def page(k):
 <meta property="og:url" content="{url}"><meta property="og:type" content="website">
 <meta property="og:image" content="{base+field+film}.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="{field+film}.webp">
-<link rel="stylesheet" href="/studio/rentals/style.css">
+<link rel="stylesheet" href="/studio/rentals/style.css?rev=2">
 <script type="application/ld+json">{json.dumps(service,ensure_ascii=False)}</script>
-<script defer src="/studio/rentals/booking.js"></script>
+<script defer src="/studio/rentals/booking.js?rev=2"></script>
 </head>
 <body>
 <header class="wrap"><a href="/" class="logo"><img src="/studio/b3yond-white.png" width="500" height="174" alt="B3YOND"></a>
@@ -144,30 +150,41 @@ def page(k):
 <main>
 <div class="wrap">
 <section class="hero">
-<div><div class="tag">{t('B3YOND · Event experiences','بيوند · تجارب الفعاليات')}</div>
-<h1>{title} <em>{place}</em></h1><p class="lede">{description}</p>
-<div class="actions"><a class="button" href="#book">{ask} {btn}</a><a class="button outline" href="#booths">{t('See prices','عرض الأسعار')}</a></div></div>
+<div><h1>{title} <em>{place}</em></h1><p class="lede">{journey}</p>
+<div class="base">{from_label}</div><small>{base_note}</small>
+<div class="actions"><a class="button" href="#booths">{t('Compare prices','قارن الأسعار')} <span aria-hidden="true">↓</span></a><a class="button outline" href="#book">{ask}</a></div></div>
 <div class="screen"><video controls muted playsinline preload="none" aria-label="{feature}" poster="{field+film}.webp" src="{field+film}.mp4"></video>
 <button hidden id="play"><span aria-hidden="true">▶</span>{feature}</button></div>
 </section>
-<div class="territory"><span>{t('Where is your event?','أين تقام فعاليتك؟')}</span>{nav}</div>
 </div>
 <section class="section paper" id="booths"><div class="wrap">
-<div class="bar"><h2>{t('Compare the booths','قارن بين الأجهزة')}</h2><a class="link" href="{quote_url}">{calc} {btn}</a></div>
-<div class="duo"><article class="card">
-<img class="stand" alt="{names[1]}" src="{assets}classic.webp" loading="lazy">
-<h3>{t('Digital stand','منصة التصوير الرقمية')}</h3><strong>{t('Hire from AED 950','الإيجار من 950 درهماً')}</strong>
-<p>{t('First day and setup for a 24-inch stand without a printer. Ideal for a compact space. Add QR or email delivery for photos. Larger screens, printing and video use different rates.','يشمل اليوم الأول وتركيب منصة 24 بوصة دون طابعة. تناسب المساحات الصغيرة، مع إمكانية إضافة التحميل برمز QR أو الإرسال بالبريد. تختلف الأسعار للشاشات الأكبر والطباعة والفيديو.')}</p>
-<a href="#book" data-pick="1">{t('Choose the stand','اختر المنصة')} {btn}</a></article>
+<div class="bar"><h2>{t('What will it cost?','كم تبلغ التكلفة؟')}</h2><a class="link" href="{quote_url}">{t('Longer event or AI video?','فعالية أطول أو فيديو بالذكاء الاصطناعي؟')} {btn}</a></div>
+<p class="intro">{t('Compare a three-hour event with your own host. Both estimates include transport and setup, before VAT.','قارن تكلفة ثلاث ساعات مع مشرف من طرفكم. يشمل التقديران النقل والتركيب قبل ضريبة القيمة المضافة.')}</p>
+<div class="price-inputs" id="controls" hidden>
+<label>{t('Event location','موقع الفعالية')}<select id="area">{estimator_cities}</select></label>
+<label>{t('Photo style','نوع الصورة')}<select id="effect">{options(looks[:2],int(portrait))}</select></label>
+<label>{t('Guests','عدد الضيوف')}<input id="count" type="number" value="100" min="1" max="999999" inputmode="numeric"></label>
+</div>
+<p class="calc-note" id="scope" aria-live="polite">{t(f'Example for 100 guests in {city(area)} · {looks[int(portrait)]}',f'مثال لـ100 ضيف في {city(area)} · {looks[int(portrait)]}')}</p>
+<div class="duo">
+<article class="card"><img class="stand" alt="{names[1]}" src="{assets}classic.webp" loading="lazy">
+<div class="cardbody"><div class="tag">{t('QR downloads','تحميل برمز QR')}</div>
+<h3>{names[1]}</h3><strong id="standTotal">{money(initial[0])}</strong>
+<p>{t('24″ touchscreen. Guests scan a code to save their photo on their phone. No printer required.','شاشة لمس 24 بوصة. يمسح الضيف رمز QR لحفظ الصورة على هاتفه دون طابعة.')}</p>
+<small id="standNote">{t('Includes QR setup and transport.','يشمل تجهيز رمز QR والنقل.')}</small>
+<a class="pick" href="#book" data-pick="1">{t('Choose the stand','اختر المنصة')} {btn}</a></div></article>
 <article class="card"><img src="{assets}mirror-wide.webp" alt="{names[2]}" loading="lazy">
-<h3>{names[2]}</h3><strong>{t('Hire from AED 1,800','الإيجار من 1,800 درهم')}</strong>
-<p>{t('Up to three hours of mirror hire with printer and email setup included. The full-length mirror works well for group portraits and formal outfits. AI sessions are priced separately.','يشمل إيجار المرآة لمدة تصل إلى ثلاث ساعات وتجهيز الطابعة والبريد الإلكتروني. تناسب المرآة الصور الجماعية والإطلالات الرسمية. تُحسب جلسات الذكاء الاصطناعي بشكل منفصل.')}</p>
-<a href="#book" data-pick="2">{t('Choose the mirror','اختر المرآة')} {btn}</a></article></div>
-<p class="note">{t('Base hire before VAT. Transport, AI sessions, custom artwork, promoters and optional extras can change the total. Quote Studio calculates your estimate in AED in English.','أسعار الإيجار الأساسية قبل ضريبة القيمة المضافة. تتغيّر التكلفة حسب النقل وجلسات الذكاء الاصطناعي والتصميم والمشرفين والإضافات. حاسبة الأسعار بالإنجليزية وبالدرهم الإماراتي.')}</p>
-{example}</div></section>
+<div class="cardbody"><div class="tag">{t('Prints and email','طباعة وبريد إلكتروني')}</div>
+<h3>{names[2]}</h3><strong id="mirrorTotal">{money(initial[1])}</strong>
+<p>{t('Full-length mirror for groups and formal outfits. Guests can collect a print and get a copy by email.','مرآة بطول كامل للصور الجماعية والإطلالات الرسمية. يستلم الضيوف نسخة مطبوعة وأخرى عبر البريد الإلكتروني.')}</p>
+<small id="mirrorNote">{t('Includes printer, email setup and transport.','يشمل الطابعة وتجهيز البريد الإلكتروني والنقل.')}</small>
+<a class="pick" href="#book" data-pick="2">{t('Choose the mirror','اختر المرآة')} {btn}</a></div></article>
+</div>
+<div class="note">{t('Custom artwork and extra staff are priced separately. For multiple dates, video or different hours, use','يُحسب التصميم الخاص والطاقم الإضافي بشكل منفصل. لتواريخ متعددة أو فيديو أو عدد ساعات مختلف، استخدم')} <a href="{quote_url}">{t('Quote Studio','حاسبة الأسعار بالإنجليزية')}</a>.</div>
+</div></section>
 <section class="section wrap"><div class="bar"><h2>{t('What guests take home','ما يحصل عليه ضيوفك')}</h2><a class="link" href="{assets}ai-video-event-sample.mp4">{t('Watch a sample AI video','شاهد نموذج فيديو')} {btn}</a></div>
 <div class="samples">{samples}</div></section>
-<section class="paper section"><div class="story wrap">
+<div class="wrap territory"><span>{t("Event locations","مواقع الفعاليات")}</span>{nav}</div><section class="paper section"><div class="story wrap">
 <img src="{field+visual}.webp" alt="{caption}" loading="lazy">
 <div><div class="tag">{t('Event planning','تخطيط الفعالية')}</div><h2>{headline}</h2><p>{body}</p>
 <a href="/ai-events.pdf">{t('View our event portfolio (PDF)','شاهد أعمالنا (PDF)')} {btn}</a></div></div></section>
@@ -179,12 +196,12 @@ def page(k):
 <form id="request" action="#book" autocomplete="off">
 <label>{t('Emirate','الإمارة')}<select name="city" required>{city_options}</select></label>
 <label>{t('Event date','تاريخ الفعالية')}<input type="date" name="when" required></label>
-<label>{t('Venue or area','الموقع أو المنطقة')}<input name="venue" maxlength="100" required pattern=".*[^ ].*" placeholder="{t('Venue name or TBD','اسم الموقع أو غير محدد')}"></label>
+<label>{t('Venue (optional)','الموقع (اختياري)')}<input name="venue" maxlength="100" placeholder="{t('Venue or area','اسم الموقع أو المنطقة')}"></label>
 <label>{t('Expected guests','عدد الضيوف المتوقع')}<input name="guests" type="number" min="1" max="999999" inputmode="numeric" placeholder="100" required></label>
 <label>{t('Booth','الجهاز')}<select name="setup">{options(names,2 if k=='wedding' else 0)}</select></label>
 <label>{t('Experience','التجربة')}<select name="experience">{options(looks,1 if k=='ai' else 0 if k=='wedding' else 3)}</select></label>
 <label style="grid-column:1/-1">{t('Hours and notes (optional)','الساعات والملاحظات (اختياري)')}<input name="hours" maxlength="220" placeholder="{t('6–9 pm, printed photos, two evenings','من ٦ إلى ٩ مساءً، صور مطبوعة، ليلتان')}"></label>
-<small>{t('Review the message in WhatsApp or your email app, then press send. Your date is reserved only after confirmation.','راجع الرسالة في واتساب أو تطبيق البريد واضغط إرسال. يثبت الحجز بعد تأكيد فريقنا فقط.')}</small>
+<small id="picked" hidden></small><small>{t('Review the message in WhatsApp or your email app, then press send. Your date is reserved only after confirmation.','راجع الرسالة في واتساب أو تطبيق البريد واضغط إرسال. يثبت الحجز بعد تأكيد فريقنا فقط.')}</small>
 <div class="actions"><button type="submit" class="button" value="whatsapp">{t('Open WhatsApp','افتح واتساب')} {btn}</button><button type="submit" class="button outline" value="email">{t('Email us','راسلنا بالبريد')}</button></div>
 <noscript><style>#request .actions{{display:none}}</style><a href="{wa}">{t('Contact us on WhatsApp','تواصل عبر واتساب')}</a></noscript>
 </form></section>

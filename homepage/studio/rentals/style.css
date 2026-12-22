@@ -24,3 +24,37 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:19px 14px;align-content:star
 @media(max-width:570px){.duo{grid-template-columns:1fr;gap:8px}.actions{font-size:.93rem}.hero .actions .button{padding:13px 15px;gap:8px}.sample h3{font-size:1.28rem}.bar{align-items:start;flex-direction:column}.hero h1{font-size:clamp(43px,11vw,62px)}[dir=rtl] h1{font-size:clamp(36px,9vw,48px)}.territory{column-gap:17px}.tag{font-size:.72rem}#play{inset:auto auto 13px 13px}.booking form{gap:14px 9px}footer .links{display:grid;grid-template-columns:1fr 1fr;font-size:.87rem}.card img{aspect-ratio:1.8}}
 @media(max-width:390px){.logo{width:86px}nav{gap:12px}.button.small{padding:9px 12px;font-size:.8rem}.wrap{width:calc(100% - 32px)}.booking form{grid-template-columns:1fr}.hero .actions .button{font-size:.86rem;padding:13px 12px}}
 .example{margin-top:32px;border-radius:18px;background:#e8e4fc;padding:clamp(22px,3vw,40px)}.example p{margin-top:14px;font-size:1.1rem;line-height:1.65;max-width:80ch}
+
+/* Side-by-side quotes */
+[hidden]{display:none!important}
+.hero{padding-block:clamp(36px,4.7vw,78px);gap:4vw}
+.hero h1 em{display:block}
+.lede{max-width:39ch;margin-block:18px}
+.base{font-size:clamp(1rem,1.28vw,1.35rem);font-weight:600;line-height:1.4}
+.hero small{display:block;margin-block:5px 25px}
+.hero .screen video{aspect-ratio:1.38}
+#booths{padding-block:clamp(42px,4.65vw,86px)}
+#booths .intro{max-width:73ch;margin-bottom:22px}
+.price-inputs{display:grid;grid-template-columns:1.1fr 1.1fr .7fr;gap:14px;max-width:860px}
+.price-inputs label{color:#39383e;font-weight:600}
+.price-inputs :is(input,select){background:white;color:#14141b;color-scheme:light;border:1px solid #d3d0cb}
+.calc-note{margin-top:18px;font-size:.96rem;color:#49405f;line-height:1.42}
+.duo{gap:22px;margin-block:20px 0}
+.card{display:flex;flex-direction:column;margin-top:0;background:white;border-radius:20px;overflow:hidden;border:1px solid #16122018}
+.card img,.card img.stand{aspect-ratio:2.2;border-radius:0;margin:0;background:white}
+.card img.stand{padding:14px}
+.cardbody{display:flex;flex-direction:column;align-items:start;flex-grow:1;padding:clamp(21px,2.5vw,38px);border-top:1px solid #1612200a}
+.cardbody .tag{margin-bottom:12px;font-size:.75rem}
+.cardbody h3{margin-bottom:6px}
+.cardbody strong{font-weight:600;font-size:clamp(24px,2.1vw,40px);letter-spacing:-.035em;color:#151419;font-variant-numeric:tabular-nums}
+.cardbody p{margin:9px 0 16px;line-height:1.48}
+.cardbody small{margin-top:auto;color:#61616a;line-height:1.55}
+.pick{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#1b1a20;color:white;text-decoration:none;border-radius:40px;width:100%;padding:14px 23px;margin-top:20px}
+.pick:hover{background:#51408e}
+.note{margin-top:23px}.territory{padding-block:25px}
+#picked{background:#292437;color:#ebe5ff;border-radius:10px;padding:14px 16px}
+[dir=rtl] .cardbody strong{letter-spacing:0}
+@media(max-width:1000px){.hero .screen video{aspect-ratio:1.12}.base{font-size:1rem}}
+@media(max-width:800px){.hero .screen video{aspect-ratio:1.79}.hero{padding-block:30px;gap:26px}.hero h1 em{display:inline}.hero small{margin-block:5px 18px}.hero .lede{margin-block:14px}.duo{gap:13px}.price-inputs{gap:10px}.hero .actions{gap:8px}.cardbody{padding:20px}.card img,.card img.stand{aspect-ratio:1.8}.cardbody p{font-size:1rem}.pick{padding:13px 18px}.cardbody .tag{font-size:.7rem}}
+@media(max-width:600px){.price-inputs{grid-template-columns:minmax(0,1fr) minmax(78px,28%)}.price-inputs label:first-child{grid-column:1/-1}.duo{grid-template-columns:1fr}.hero .actions .button{padding:13px 14px;font-size:.9rem;gap:7px}.intro{font-size:1rem}.base{font-size:.97rem}.calc-note{font-size:.89rem}.bar{flex-direction:column;align-items:start;gap:12px}.hero h1{font-size:clamp(41px,11.4vw,60px)}[dir=rtl] .hero h1{font-size:clamp(35px,9vw,48px)}.float{font-size:.8rem;padding:10px 15px}.pick{font-size:.975rem}.cardbody strong{font-size:1.72rem}.card img,.card img.stand{aspect-ratio:2}.booking form{grid-template-columns:1fr}}
+@media(max-width:360px){.hero .actions .button{font-size:.81rem;padding-inline:10px}nav{gap:8px}.logo{width:76px}}
