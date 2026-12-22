@@ -107,6 +107,13 @@ def page(k):
     area=k if k in cities else 'dubai'
     portrait=k=='ai'
     journey=t('Mirror prints or digital photos? Compare both for your event in seconds.','صورة مطبوعة من المرآة أم صورة رقمية؟ قارن الخيارين لفعاليتك في ثوانٍ.')
+    if k in cities:
+        journey={
+            'dubai':t('Compare a compact stand for exhibition booths with a full-length mirror for hotel receptions.','قارن بين منصة مدمجة لجناحك في المعرض ومرآة تفاعلية لحفل استقبالك في الفندق.'),
+            'abu-dhabi':t('Put guests in a Corniche scene or feature your own venue. Offer prints or QR downloads.','اختر خلفية من الكورنيش أو من موقع فعاليتك، وقدّم لضيوفك صوراً مطبوعة أو رقمية عبر رمز QR.'),
+            'ajman':t('Our Al Jurf team sets up bilingual booths for weddings, school celebrations and public events.','يجهّز فريقنا في الجرف فوتو بوث بالعربية والإنجليزية للأعراس والحفلات المدرسية والفعاليات العامة.'),
+            'sharjah':t('Give graduation guests a print in your school colours or a digital portrait to share with family.','قدّم لضيوف حفل التخرج صورة مطبوعة بألوان المدرسة أو صورة رقمية لمشاركتها مع العائلة.')
+        }[k]
     if k=='ai':journey=t('Turn a guest photo into an illustrated portrait. Choose a QR download or a printed keepsake.','حوّل صورة ضيفك إلى بورتريه مرسوم ليحمّله برمز QR أو يأخذه مطبوعاً.')
     if k=='wedding':journey=t('Give guests a printed portrait or a digital copy with your names and wedding date.','قدّم لضيوفك صورة مطبوعة أو رقمية تحمل اسميكما وتاريخ العرس.')
     if k=='corporate':journey=t('Create branded portraits for your exhibition, conference or product launch.','قدّم صوراً بهوية علامتك في معرض أو مؤتمر أو حفل إطلاق منتج.')
@@ -125,6 +132,17 @@ def page(k):
     (t('What does the venue need to provide?','ما المطلوب من موقع الفعالية؟'),t('Plan for power and access two hours before opening. AI, QR and email delivery require reliable Wi-Fi. You can arrange your own host or request a B3YOND promoter.','نحتاج إلى الكهرباء وإمكانية الدخول قبل الافتتاح بساعتين. يتطلب الذكاء الاصطناعي والتحميل برمز QR والإرسال بالبريد اتصال إنترنت مستقراً. يمكنكم توفير مشرف أو طلب مشرف من فريقنا.'))]
     faq=''.join(f'<details><summary>{question}</summary><p class="answer">{answer}</p></details>' for question,answer in questions)
     btn='<span class="arrow" aria-hidden="true">↗</span>'
+    ajman_gallery=('ajman-civil-defence',t('See the Ajman Civil Defence portraits','شاهد صور الدفاع المدني بعجمان'))
+    gallery={
+        'home':ajman_gallery,
+        'ajman':ajman_gallery,
+        'dubai':('video',t('Watch the Wafi Mall booth videos','شاهد فيديوهات وافي مول')),
+        'abu-dhabi':('marina-mall',t('See the Marina Mall portraits','شاهد صور مارينا مول')),
+        'ai':('special-olympics',t('See the Special Olympics UAE portraits','شاهد صور الأولمبياد الخاص الإماراتي')),
+        'corporate':('cleveland-clinic',t('See the Cleveland Clinic Abu Dhabi portraits','شاهد صور كليفلاند كلينك أبوظبي'))
+    }.get(k)
+    gallery_link=f'<a href="/ai-photo-booth/#{gallery[0]}">{gallery[1]} {btn}</a>' if gallery else ''
+
     return f"""<!doctype html>
 <html lang="{language}" dir="{t('ltr','rtl')}">
 <head>
@@ -139,9 +157,9 @@ def page(k):
 <meta property="og:url" content="{url}"><meta property="og:type" content="website">
 <meta property="og:image" content="{base+field+film}.webp"><meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="{field+film}.webp">
-<link rel="stylesheet" href="/studio/rentals/style.css?rev=2">
+<link rel="stylesheet" href="/studio/rentals/style.css?rev=3">
 <script type="application/ld+json">{json.dumps(service,ensure_ascii=False)}</script>
-<script defer src="/studio/rentals/booking.js?rev=2"></script>
+<script defer src="/studio/rentals/booking.js?rev=3"></script>
 </head>
 <body>
 <header class="wrap"><a href="/" class="logo"><img src="/studio/b3yond-white.png" width="500" height="174" alt="B3YOND"></a>
@@ -187,7 +205,7 @@ def page(k):
 <div class="wrap territory"><span>{t("Event locations","مواقع الفعاليات")}</span>{nav}</div><section class="paper section"><div class="story wrap">
 <img src="{field+visual}.webp" alt="{caption}" loading="lazy">
 <div><div class="tag">{t('Event planning','تخطيط الفعالية')}</div><h2>{headline}</h2><p>{body}</p>
-<a href="/ai-events.pdf">{t('View our event portfolio (PDF)','شاهد أعمالنا (PDF)')} {btn}</a></div></div></section>
+<div class="project-links">{gallery_link}<a href="/ai-events.pdf">{t('View our event portfolio (PDF)','شاهد أعمالنا (PDF)')} {btn}</a></div></div></div></section>
 <section id="book" class="booking section wrap">
 <div><div class="tag">{t('Booking enquiries','استفسارات الحجز')}</div><h2>{t('Is your date available?','هل موعدك متاح؟')}</h2>
 <p class="book-copy">{t('Share your event details. We’ll check the date and confirm the price with you before you book.','أرسل تفاصيل الفعالية لنتحقق من التوفر ونؤكد معك السعر قبل الحجز.')}</p>

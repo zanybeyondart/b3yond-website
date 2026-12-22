@@ -4,6 +4,22 @@
   const date = form.elements.when;
   const wa = 'https://wa.me/971504509366?text=';
   const mail = 'mailto:info@b3yond.ae?subject=Photo%20booth%20availability&body=';
+  // Only include known directory names in editable enquiry drafts.
+  // Never copy raw query values or referring URLs into a message.
+  let directory = '';
+  try {
+    const host = document.referrer ? new URL(document.referrer).hostname : '';
+    if (['finditinuae.com','www.finditinuae.com'].includes(host)) directory = 'Find It In UAE';
+    else if (['amphi.cc','www.amphi.cc'].includes(host) ||
+      new URLSearchParams(location.search).get('utm_source') === 'amphi_marketplace') directory = 'Amphi';
+  } catch { /* An unavailable referrer must not prevent a booking. */ }
+  const referral = directory ? (ar ? 'المصدر · ' : 'Referred by ') + directory : '';
+  if (referral) {
+    const whatsapp = document.querySelector('a.float');
+    if (whatsapp?.href.startsWith(wa)) whatsapp.href += encodeURIComponent('\n' + referral);
+    const email = document.querySelector('.contact a[href="mailto:info@b3yond.ae"]');
+    if (email) email.href = mail + encodeURIComponent('\n\n' + referral + '\n' + location.origin + location.pathname);
+  }
   const format = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Dubai'});
   date.min = format.format(new Date());
   document.querySelectorAll('[data-pick]').forEach(button=>button.addEventListener('click',()=>{
@@ -22,6 +38,7 @@
       form.elements.guests.value + (ar?' ضيفاً':' guests'),
       form.elements.hours.value.trim(),
       form.dataset?.comparison || '',
+      referral,
       location.origin + location.pathname
     ].filter(Boolean).join('\n');
     const email = e.submitter?.value === 'email';
