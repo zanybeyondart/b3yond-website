@@ -29,8 +29,8 @@ def content():
     'dubai':[
     ('Photo booth rental','تأجير فوتو بوث'),('in Dubai','في دبي'),
     ('Planning a mall activation, exhibition or hotel reception in Dubai? Compare a compact digital stand with a full-length mirror and get a quote for your event dates.','لفعاليات المراكز التجارية والمعارض وحفلات الاستقبال في دبي، قارن بين منصة التصوير الرقمية والمرآة التفاعلية واطلب عرض سعر حسب موعد فعاليتك.'),
-    ('A different scene for each season','تجربة تتغيّر مع كل موسم'),
-    ('At Wafi Mall in Dubai, our AI video booth featured UAE National Day and Christmas themes. For a retail campaign, send us your campaign dates, the shopfront location and any changes of artwork between weekends.','في وافي مول بدبي، قدّمنا فوتو بوث للفيديو بالذكاء الاصطناعي بتصاميم لعيد الاتحاد وعيد الميلاد. أرسل لنا مواعيد حملتك وموقع المنصة وأي تغييرات في التصميم بين عطلات نهاية الأسبوع.'),
+    ('Two seasons at Wafi Mall','مناسبتان في وافي مول'),
+    ('For UAE National Day, visitors at Wafi Mall chose a design and took a photo at our AI mirror booth. They could scan a QR code to save their portrait. At Christmas, the booth experience switched to short videos with a festive reveal.','في عيد الاتحاد، اختار زوّار وافي مول تصميماً والتقطوا صورهم أمام المرآة التفاعلية. ثم مسحوا رمز QR لحفظ صورهم التي صمّمها الذكاء الاصطناعي. وفي عيد الميلاد، قدّمنا لهم تجربة فيديو قصيرة بمشهد شتوي مفاجئ.'),
     ('What should I check with my Dubai venue?','ماذا أرتّب مع موقع الفعالية في دبي؟'),
     ('Ask when the loading bay opens, whether the mall or hotel requires a contractor pass and where guests can queue. For exhibitions, include the hall and stand number with your date.','تأكد من موعد دخول فريق التركيب، وتصاريح المقاولين في المركز التجاري أو الفندق، ومساحة الانتظار. للمعارض أرسل رقم القاعة والجناح مع التاريخ.')],
     'abu-dhabi':[
@@ -136,12 +136,16 @@ def page(k):
     gallery={
         'home':ajman_gallery,
         'ajman':ajman_gallery,
-        'dubai':('video',t('Watch the Wafi Mall booth videos','شاهد فيديوهات وافي مول')),
         'abu-dhabi':('marina-mall',t('See the Marina Mall portraits','شاهد صور مارينا مول')),
         'ai':('special-olympics',t('See the Special Olympics UAE portraits','شاهد صور الأولمبياد الخاص الإماراتي')),
         'corporate':('cleveland-clinic',t('See the Cleveland Clinic Abu Dhabi portraits','شاهد صور كليفلاند كلينك أبوظبي'))
     }.get(k)
     gallery_link=f'<a href="/ai-photo-booth/#{gallery[0]}">{gallery[1]} {btn}</a>' if gallery else ''
+    if k=='dubai':
+        case_path=('/ar' if arabic else '')+'/work/wafi-mall-dubai/'
+        case_label=t('Explore the Wafi Mall photo and video booths','اكتشف تجربتَي الصور والفيديو في وافي مول')
+        gallery_link=f'<a href="{case_path}">{case_label} {btn}</a>'
+
 
     return f"""<!doctype html>
 <html lang="{language}" dir="{t('ltr','rtl')}">
@@ -236,4 +240,5 @@ for arabic in [False,True]:
         folder=out/link(key).strip('/')
         folder.mkdir(exist_ok=True,parents=True)
         (folder/'index.html').write_text(page(key))
+urls.extend(['/work/wafi-mall-dubai/','/ar/work/wafi-mall-dubai/'])
 (out/'sitemap-0.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+url}</loc></url>\n' for url in urls)+'</urlset>\n')
