@@ -209,7 +209,7 @@ def page(k):
 <div class="wrap territory"><span>{t("Event locations","مواقع الفعاليات")}</span>{nav}</div><section class="paper section"><div class="story wrap">
 <img src="{field+visual}.webp" alt="{caption}" loading="lazy">
 <div><div class="tag">{t('Event planning','تخطيط الفعالية')}</div><h2>{headline}</h2><p>{body}</p>
-<div class="project-links">{gallery_link}<a href="/ai-events.pdf">{t('View our event portfolio (PDF)','شاهد أعمالنا (PDF)')} {btn}</a></div></div></div></section>
+<div class="project-links">{gallery_link}<a href="/ai-events.pdf?v=46c97d">{t('View our event portfolio (PDF)','شاهد أعمالنا (PDF)')} {btn}</a></div></div></div></section>
 <section id="book" class="booking section wrap">
 <div><div class="tag">{t('Booking enquiries','استفسارات الحجز')}</div><h2>{t('Is your date available?','هل موعدك متاح؟')}</h2>
 <p class="book-copy">{t('Share your event details. We’ll check the date and confirm the price with you before you book.','أرسل تفاصيل الفعالية لنتحقق من التوفر ونؤكد معك السعر قبل الحجز.')}</p>
