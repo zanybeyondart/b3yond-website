@@ -133,14 +133,18 @@ def page(k):
     faq=''.join(f'<details><summary>{question}</summary><p class="answer">{answer}</p></details>' for question,answer in questions)
     btn='<span class="arrow" aria-hidden="true">↗</span>'
     ajman_gallery=('ajman-civil-defence',t('See the Ajman Civil Defence portraits','شاهد صور الدفاع المدني بعجمان'))
-    gallery={
+    clinic_gallery=('cleveland-clinic',t('See the Cleveland Clinic Abu Dhabi portraits','شاهد صور كليفلاند كلينك أبوظبي'))
+    galleries={
         'home':ajman_gallery,
         'ajman':ajman_gallery,
         'abu-dhabi':('marina-mall',t('See the Marina Mall portraits','شاهد صور مارينا مول')),
         'ai':('special-olympics',t('See the Special Olympics UAE portraits','شاهد صور الأولمبياد الخاص الإماراتي')),
-        'corporate':('cleveland-clinic',t('See the Cleveland Clinic Abu Dhabi portraits','شاهد صور كليفلاند كلينك أبوظبي'))
-    }.get(k)
-    gallery_link=f'<a href="/ai-photo-booth/#{gallery[0]}">{gallery[1]} {btn}</a>' if gallery else ''
+        'corporate':clinic_gallery
+    }
+    links=[galleries[k]] if k in galleries else []
+    if k=='abu-dhabi':
+        links.append(clinic_gallery)
+    gallery_link=''.join(f'<a href="/ai-photo-booth/#{anchor}">{label} {btn}</a>' for anchor,label in links)
     if k=='dubai':
         case_path=('/ar' if arabic else '')+'/work/wafi-mall-dubai/'
         case_label=t('Explore the Wafi Mall photo and video booths','اكتشف تجربتَي الصور والفيديو في وافي مول')
