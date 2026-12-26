@@ -147,6 +147,15 @@ def page(k):
         gallery_link=f'<a href="{case_path}">{case_label} {btn}</a>'
 
 
+    projects={
+        'abu-dhabi':('marina-mall-abu-dhabi',t('Inside the Marina Mall AI booth','تجربة التصوير بالذكاء الاصطناعي في مارينا مول')),
+        'ajman':('ajman-civil-defence',t('The mirror booth at Ajman Civil Defence','مرآة التصوير في فعالية الدفاع المدني بعجمان'))
+    }
+    project_link=''
+    if k in projects:
+        slug,label=projects[k]
+        prefix='/ar' if arabic else ''
+        project_link=f'<a class="link" href="{prefix}/work/{slug}/">{label} {btn}</a>'
     return f"""<!doctype html>
 <html lang="{language}" dir="{t('ltr','rtl')}">
 <head>
@@ -174,7 +183,7 @@ def page(k):
 <section class="hero">
 <div><h1>{title} <em>{place}</em></h1><p class="lede">{journey}</p>
 <div class="base">{from_label}</div><small>{base_note}</small>
-<div class="actions"><a class="button" href="#booths">{t('Compare prices','قارن الأسعار')} <span aria-hidden="true">↓</span></a><a class="button outline" href="#book">{ask}</a></div></div>
+<div class="actions"><a class="button" href="#booths">{t('Compare prices','قارن الأسعار')} <span aria-hidden="true">↓</span></a><a class="button outline" href="#book">{ask}</a>{project_link}</div></div>
 <div class="screen"><video controls muted playsinline preload="none" aria-label="{feature}" poster="{field+film}.webp" src="{field+film}.mp4"></video>
 <button hidden id="play"><span aria-hidden="true">▶</span>{feature}</button></div>
 </section>
@@ -241,4 +250,6 @@ for arabic in [False,True]:
         folder.mkdir(exist_ok=True,parents=True)
         (folder/'index.html').write_text(page(key))
 urls.extend(['/work/wafi-mall-dubai/','/ar/work/wafi-mall-dubai/'])
+for slug in ('marina-mall-abu-dhabi','ajman-civil-defence'):
+    urls.extend([f'/work/{slug}/',f'/ar/work/{slug}/'])
 (out/'sitemap-0.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{base+url}</loc></url>\n' for url in urls)+'</urlset>\n')
