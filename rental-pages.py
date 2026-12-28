@@ -136,6 +136,7 @@ def page(k):
     gallery={
         'home':ajman_gallery,
         'ajman':ajman_gallery,
+        'sharjah':('special-olympics',t('See storybook and collage portraits','شاهد نماذج صور بأسلوب القصص المصوّرة والكولاج')),
         'abu-dhabi':('marina-mall',t('See the Marina Mall portraits','شاهد صور مارينا مول')),
         'ai':('special-olympics',t('See the Special Olympics UAE portraits','شاهد صور الأولمبياد الخاص الإماراتي')),
         'corporate':('cleveland-clinic',t('See the Cleveland Clinic Abu Dhabi portraits','شاهد صور كليفلاند كلينك أبوظبي'))
